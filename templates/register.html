@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Registro — NFL Countdown{% endblock %}
+{% block content %}
+<div class="form-container">
+  <div class="form-logo">
+    <div class="nfl-icon">🏈</div>
+    <h2>Crear Cuenta</h2>
+  </div>
+  <form method="POST" action="{{ url_for('auth.register_view') }}">
+    <div class="form-group">
+      <label>Nombre completo</label>
+      <input class="form-control" type="text" name="nombre" required placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input class="form-control" type="email" name="correo" required placeholder="tu@correo.com">
+    </div>
+    <div class="form-group">
+      <label>Contraseña <small style="color:var(--text-muted)">(mínimo 8 caracteres, incluye letras y números)</small></label>
+      <input class="form-control" type="password" name="contrasena" required placeholder="••••••••">
+    </div>
+    <button type="submit" class="btn btn-primary">🏈 Crear Cuenta</button>
+  </form>
+  <p class="form-link">¿Ya tienes cuenta? <a href="{{ url_for('auth.login_view') }}">Inicia sesión</a></p>
+</div>
+{% endblock %}

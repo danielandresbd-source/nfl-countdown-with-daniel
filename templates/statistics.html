@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Estadísticas — NFL{% endblock %}
+{% block content %}
+<div class="section-header">
+  <span class="section-title">📊 Estadísticas NFL 2025</span>
+</div>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem">
+  {% for cat in categorias %}
+  <a href="#" onclick="loadLideres('{{cat}}', this); return false;"
+     class="btn btn-sm cat-btn" style="background:var(--nfl-gray);border:1px solid var(--nfl-border)">
+    {{ cat|capitalize }}
+  </a>
+  {% endfor %}
+</div>
+<div class="card" id="lideres-card">
+  <p class="card-title" id="lideres-title">🏆 Líderes en Touchdowns</p>
+  <div class="table-wrap">
+    <table id="lideres-table">
+      <thead><tr><th>#</th><th>Jugador</th><th>Posición</th><th>Equipo</th><th>Total</th></tr></thead>
+      <tbody id="lideres-body">
+        {% if lideres_td %}
+          {% for l in lideres_td %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ l.jugador }}</td>
+            <td>{{ l.posicion }}</td>
+            <td>{{ l.equipo }}</td>
+            <td style="color:var(--nfl-gold);font-weight:700">{{ l.total }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:2rem">
+            Sin estadísticas aún — se cargarán conforme avance la temporada regular (Sep 4, 2025)
+          </td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function loadLideres(categoria, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.style.borderColor = 'var(--nfl-border)');
+  if (btn) btn.style.borderColor = 'var(--nfl-gold)';
+  fetch(`/stats/api/lideres/${categoria}?limite=15`)
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('lideres-title').textContent = `🏆 Líderes en ${categoria}`;
+      const tbody = document.getElementById('lideres-body');
+      if (!data.lideres || !data.lideres.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Sin datos disponibles aún</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.lideres.map((l,i) =>
+        `<tr>
+          <td>${i+1}</td><td>${l.jugador||'-'}</td>
+          <td>${l.posicion||'-'}</td><td>${l.equipo||'-'}</td>
+          <td style="color:var(--nfl-gold);font-weight:700">${l.total||0}</td>
+        </tr>`).join('');
+    });
+}
+</script>
+{% endblock %}

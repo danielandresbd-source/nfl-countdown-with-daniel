@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}En Vivo — NFL{% endblock %}
+{% block content %}
+<div class="section-header">
+  <span class="section-title">🔴 Partidos en Vivo</span>
+  <span class="live-badge">AUTO-ACTUALIZA 20s</span>
+</div>
+<div id="live-container">
+  {% if partidos %}
+    <div class="grid-3" id="scores-grid">
+      {% for p in partidos %}
+      <div class="game-card live">
+        <div class="game-status"><span class="live-badge">EN VIVO</span> · Q{{ p.cuarto_actual }} · {{ p.tiempo_restante }}</div>
+        <div class="game-teams">
+          <div class="team-info">
+            <div class="team-name">{{ p.equipo_visitante }}</div>
+            <div class="team-alias">{{ p.alias_visitante }}</div>
+            <div class="team-score">{{ p.marcador_visitante }}</div>
+          </div>
+          <div class="game-vs">@</div>
+          <div class="team-info">
+            <div class="team-name">{{ p.equipo_local }}</div>
+            <div class="team-alias">{{ p.alias_local }}</div>
+            <div class="team-score">{{ p.marcador_local }}</div>
+          </div>
+        </div>
+        {% if p.posesion %}<div class="game-info">🏈 Posesión: {{ p.posesion }}</div>{% endif %}
+        {% if p.estadio %}<div class="game-info">🏟 {{ p.estadio }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="icon">🏟</div>
+      <h3>No hay partidos en vivo ahora mismo</h3>
+      <p>Los domingos NFL son 1 PM – 11 PM ET. La pretemporada 2025 inicia el 31 de julio.</p>
+      <a href="{{ url_for('calendar.index') }}" class="btn btn-primary" style="margin-top:1rem">Ver Calendario</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+// Polling cada 20 segundos
+function refreshScores() {
+  fetch("{{ url_for('live.api_scores') }}")
+    .then(r => r.json())
+    .then(data => {
+      if (!data.length) return;
+      const grid = document.getElementById('scores-grid');
+      if (!grid) return;
+      grid.innerHTML = data.map(p => `
+        <div class="game-card live">
+          <div class="game-status"><span class="live-badge">EN VIVO</span> · Q${p.cuarto_actual} · ${p.tiempo_restante}</div>
+          <div class="game-teams">
+            <div class="team-info">
+              <div class="team-name">${p.equipo_visitante}</div>
+              <div class="team-score">${p.marcador_visitante}</div>
+            </div>
+            <div class="game-vs">@</div>
+            <div class="team-info">
+              <div class="team-name">${p.equipo_local}</div>
+              <div class="team-score">${p.marcador_local}</div>
+            </div>
+          </div>
+          ${p.posesion ? `<div class="game-info">🏈 Posesión: ${p.posesion}</div>` : ''}
+        </div>`).join('');
+    }).catch(()=>{});
+}
+setInterval(refreshScores, 20000);
+</script>
+{% endblock %}

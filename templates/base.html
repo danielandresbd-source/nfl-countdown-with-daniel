@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NFL Countdown with Daniel{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nfl-shield">🏈</span>
+    <span class="nav-title">NFL Countdown <span class="nav-subtitle">with Daniel</span></span>
+  </div>
+  <ul class="nav-links">
+    {% if session.get('id_usuario') %}
+      <li><a href="{{ url_for('countdown.index') }}"    {% if request.blueprint=='countdown'    %}class="active"{% endif %}>Countdown</a></li>
+      <li><a href="{{ url_for('calendar.index') }}"     {% if request.blueprint=='calendar'     %}class="active"{% endif %}>Calendario</a></li>
+      <li><a href="{{ url_for('live.index') }}"         {% if request.blueprint=='live'         %}class="active"{% endif %}>🔴 En Vivo</a></li>
+      <li><a href="{{ url_for('stats.index') }}"        {% if request.blueprint=='stats'        %}class="active"{% endif %}>Estadísticas</a></li>
+      <li><a href="{{ url_for('notifications.index') }}"{% if request.blueprint=='notifications'%}class="active"{% endif %}>Alertas</a></li>
+      <li><a href="{{ url_for('preferences.index') }}"  {% if request.blueprint=='preferences'  %}class="active"{% endif %}>⚙️ Config</a></li>
+      <li><a href="{{ url_for('auth.logout_view') }}" class="btn-logout">Salir</a></li>
+    {% else %}
+      <li><a href="{{ url_for('auth.login_view') }}">Iniciar sesión</a></li>
+      <li><a href="{{ url_for('auth.register_view') }}" class="btn-register">Registrarse</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<main class="main-content">{% block content %}{% endblock %}</main>
+<footer class="footer">
+  🏈 NFL Countdown with Daniel &nbsp;·&nbsp; Daniel Andrés Brito Durán &nbsp;·&nbsp; Software Development Lifecycles
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

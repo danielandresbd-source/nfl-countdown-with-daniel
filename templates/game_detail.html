@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Detalle Partido — NFL{% endblock %}
+{% block content %}
+<div class="section-header">
+  <span class="section-title">🏈 Detalle del Partido</span>
+  <a href="{{ url_for('calendar.index') }}" class="btn btn-sm" style="background:var(--nfl-gray)">← Volver</a>
+</div>
+{% if estado %}
+<div class="card" style="margin-bottom:1.5rem">
+  <div style="text-align:center">
+    <div class="game-status status-{{ estado.estado }}">
+      {% if estado.estado == 'en_vivo' %}<span class="live-badge">EN VIVO</span> Q{{ estado.cuarto_actual }} · {{ estado.tiempo_restante }}
+      {% elif estado.estado == 'finalizado' %}✅ Partido Finalizado
+      {% else %}🕐 Programado{% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% if eventos %}
+<div class="card">
+  <p class="card-title">📋 Jugadas del Partido</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Q</th><th>Tiempo</th><th>Equipo</th><th>Descripción</th></tr></thead>
+      <tbody>
+        {% for ev in eventos[:30] %}
+        <tr {% if ev.es_critico %}style="color:var(--nfl-gold);font-weight:600"{% endif %}>
+          <td>{{ ev.cuarto }}</td><td>{{ ev.tiempo }}</td>
+          <td>{{ ev.equipo }}</td><td>{{ ev.descripcion }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="icon">🏈</div>
+  <h3>Sin datos de jugadas disponibles</h3>
+  <p>Conéctate a la API deportiva para ver el detalle completo.</p>
+</div>
+{% endif %}
+{% endblock %}

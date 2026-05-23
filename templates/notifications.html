@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Notificaciones — NFL{% endblock %}
+{% block content %}
+<div class="section-header">
+  <span class="section-title">🔔 Mis Alertas</span>
+  {% if no_leidas > 0 %}
+    <span style="background:var(--nfl-red);color:#fff;padding:.3rem .9rem;border-radius:99px;font-size:.8rem;font-weight:700">
+      {{ no_leidas }} sin leer
+    </span>
+  {% endif %}
+</div>
+{% if notificaciones %}
+  {% for n in notificaciones %}
+  <div class="notif-item {% if not n.leida %}unread{% endif %}" id="notif-{{ n.id_notificacion }}">
+    <div class="notif-icon">
+      {% if n.tipo == 'touchdown' %}🏈
+      {% elif n.tipo == 'interception' %}🚨
+      {% elif n.tipo == 'lesion' %}🏥
+      {% elif n.tipo == 'trade' %}📋
+      {% elif n.tipo == 'field_goal' %}🎯
+      {% else %}🔔{% endif %}
+    </div>
+    <div class="notif-body">
+      <div class="notif-msg">{{ n.mensaje }}</div>
+      <div class="notif-date">{{ n.fecha_envio }}</div>
+    </div>
+    {% if not n.leida %}
+    <button onclick="marcarLeida({{ n.id_notificacion }})" class="btn btn-sm"
+      style="background:var(--nfl-gray);border:1px solid var(--nfl-border)">✓ Leer</button>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <div class="icon">🔔</div>
+    <h3>Sin notificaciones</h3>
+    <p>Las alertas aparecerán aquí cuando ocurran eventos importantes durante los partidos.</p>
+  </div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+function marcarLeida(id) {
+  fetch(`/notifications/${id}/leer`, {method:'POST'})
+    .then(r => r.json()).then(d => {
+      if (d.exito) {
+        const el = document.getElementById(`notif-${id}`);
+        el.classList.remove('unread');
+        el.querySelector('button')?.remove();
+      }
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Calendario NFL 2025 — Semana {{ semana_actual_num }}{% endblock %}
+{% block content %}
+
+<div class="section-header">
+  <span class="section-title">📅 Calendario NFL 2025</span>
+  <span style="font-size:.8rem;color:var(--text-muted)">Temporada Regular · 18 semanas</span>
+</div>
+
+<!-- Navegación semanal -->
+<div class="week-nav">
+  {% if semana_actual_num > 1 %}
+  <a href="{{ url_for('calendar.semana', semana=semana_ant, anio=anio) }}" class="week-btn">← Semana {{ semana_ant }}</a>
+  {% else %}
+  <span class="week-btn" style="opacity:.3">← Sem. 1</span>
+  {% endif %}
+
+  <div style="text-align:center">
+    <div class="week-title">{{ info_semana.etiqueta }}</div>
+    <div class="week-dates">{{ info_semana.fecha_inicio }} — {{ info_semana.fecha_fin }}</div>
+  </div>
+
+  {% if semana_actual_num < 18 %}
+  <a href="{{ url_for('calendar.semana', semana=semana_sig, anio=anio) }}" class="week-btn">Semana {{ semana_sig }} →</a>
+  {% else %}
+  <span class="week-btn" style="opacity:.3">Sem. 18 →</span>
+  {% endif %}
+</div>
+
+<!-- Selector rápido de semanas -->
+<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center">
+  <span style="font-size:.8rem;color:var(--text-muted);margin-right:.3rem">Ir a semana:</span>
+  {% for s in range(1, 19) %}
+  <a href="{{ url_for('calendar.semana', semana=s, anio=anio) }}"
+     style="padding:.3rem .6rem;border-radius:6px;font-size:.8rem;text-decoration:none;font-weight:600;
+            {% if s == semana_actual_num %}background:var(--nfl-red);color:#fff;{% else %}background:var(--nfl-card);color:var(--text-muted);border:1px solid var(--nfl-border);{% endif %}">
+    {{ s }}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- Filtro por equipo -->
+<div class="filter-bar">
+  <form method="GET" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+    <input class="form-control" type="text" name="equipo"
+           placeholder="🔍 Filtrar por equipo..."
+           value="{{ filtro_equipo }}" style="max-width:240px">
+    <button type="submit" class="btn btn-sm btn-primary">Buscar</button>
+    {% if filtro_equipo %}
+    <a href="{{ url_for('calendar.semana', semana=semana_actual_num, anio=anio) }}"
+       class="btn btn-sm" style="background:var(--nfl-gray);border:1px solid var(--nfl-border)">✕ Limpiar</a>
+    {% endif %}
+  </form>
+  <span style="font-size:.8rem;color:var(--text-muted);margin-left:.5rem">
+    {{ partidos|length }} partido{% if partidos|length != 1 %}s{% endif %}
+  </span>
+</div>
+
+<!-- Grid de partidos -->
+{% if partidos %}
+<div class="grid-3">
+  {% for p in partidos %}
+  <div class="game-card {% if p.estado == 'en_vivo' %}live{% endif %}"
+       onclick="location.href='{{ url_for('calendar.detalle_partido', id_partido=p.id_partido) }}'"
+       style="cursor:pointer">
+
+    <!-- Cabecera estado + TV -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem">
+      <div class="game-status status-{{ p.estado }}">
+        {% if p.estado == 'en_vivo' %}
+          <span class="live-badge">EN VIVO</span>
+        {% elif p.estado == 'finalizado' %}
+          ✅ Finalizado
+        {% else %}
+          🕐 {{ p.fecha_str }}
+        {% endif %}
+      </div>
+      {% if p.tv %}
+        <span style="font-size:.7rem;color:var(--text-muted);background:var(--nfl-gray);
+                     padding:.2rem .5rem;border-radius:4px">📺 {{ p.tv }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Equipos y marcador -->
+    <div class="game-teams">
+      <div class="team-info">
+        <div class="team-alias">{{ p.alias_visitante }}</div>
+        <div class="team-name">{{ p.equipo_visitante }}</div>
+        {% if p.marcador_visitante is not none %}
+          <div class="team-score">{{ p.marcador_visitante }}</div>
+        {% endif %}
+      </div>
+      <div style="text-align:center">
+        <div class="game-vs">@</div>
+        {% if p.hora_et and p.estado == 'programado' %}
+          <div style="font-size:.7rem;color:var(--nfl-gold);margin-top:.3rem">{{ p.hora_et }}</div>
+        {% endif %}
+      </div>
+      <div class="team-info">
+        <div class="team-alias">{{ p.alias_local }}</div>
+        <div class="team-name">{{ p.equipo_local }}</div>
+        {% if p.marcador_local is not none %}
+          <div class="team-score">{{ p.marcador_local }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Estadio -->
+    <div class="game-info" style="margin-top:.6rem">
+      🏟 {{ p.estadio or 'Por confirmar' }}
+      {% if p.es_internacional %}
+        <span style="background:var(--nfl-gold);color:#000;font-size:.65rem;
+                     font-weight:700;padding:.1rem .4rem;border-radius:4px;margin-left:.3rem">
+          🌍 INTERNACIONAL
+        </span>
+      {% endif %}
+    </div>
+
+  </div>
+  {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state">
+  <div class="icon">📅</div>
+  <h3>Sin partidos encontrados</h3>
+  {% if filtro_equipo %}
+    <p>No hay partidos para "{{ filtro_equipo }}" en la semana {{ semana_actual_num }}.</p>
+    <a href="{{ url_for('calendar.semana', semana=semana_actual_num) }}" class="btn btn-sm btn-primary" style="margin-top:1rem">Ver todos los partidos</a>
+  {% else %}
+    <p>No hay datos para la semana {{ semana_actual_num }}.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

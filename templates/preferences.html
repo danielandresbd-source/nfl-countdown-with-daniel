@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Configuración — NFL{% endblock %}
+{% block content %}
+<div class="section-header">
+  <span class="section-title">⚙️ Mis Preferencias</span>
+</div>
+<div class="grid-2">
+
+  <!-- Equipo favorito -->
+  <div class="card">
+    <p class="card-title">⭐ Equipo Favorito</p>
+    <form method="POST" action="{{ url_for('preferences.set_equipo') }}">
+      <div class="form-group">
+        <label>Selecciona tu equipo NFL</label>
+        <select class="form-control" name="id_equipo" onchange="loadJugadores(this.value)">
+          <option value="">-- Elige un equipo --</option>
+          {% set afc_teams = equipos|selectattr('conferencia','eq','AFC')|list %}
+          {% set nfc_teams = equipos|selectattr('conferencia','eq','NFC')|list %}
+          <optgroup label="🏈 AFC">
+            {% for e in afc_teams %}
+            <option value="{{ e.id_equipo }}" {% if prefs.id_equipo_favorito == e.id_equipo %}selected{% endif %}>
+              {{ e.nombre }} ({{ e.division }})
+            </option>
+            {% endfor %}
+          </optgroup>
+          <optgroup label="🏈 NFC">
+            {% for e in nfc_teams %}
+            <option value="{{ e.id_equipo }}" {% if prefs.id_equipo_favorito == e.id_equipo %}selected{% endif %}>
+              {{ e.nombre }} ({{ e.division }})
+            </option>
+            {% endfor %}
+          </optgroup>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold">💾 Guardar Equipo</button>
+    </form>
+  </div>
+
+  <!-- Jugador favorito -->
+  <div class="card">
+    <p class="card-title">🌟 Jugador Favorito</p>
+    <form method="POST" action="{{ url_for('preferences.set_jugador') }}">
+      <div class="form-group">
+        <label>Selecciona un jugador</label>
+        <select class="form-control" name="id_jugador" id="select-jugador">
+          <option value="">-- Primero elige un equipo --</option>
+          {% for j in jugadores %}
+          <option value="{{ j.id_jugador }}" {% if prefs.id_jugador_favorito == j.id_jugador %}selected{% endif %}>
+            #{{ j.numero }} {{ j.nombre }} ({{ j.posicion }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">💾 Guardar Jugador</button>
+    </form>
+  </div>
+
+  <!-- Notificaciones -->
+  <div class="card">
+    <p class="card-title">🔔 Notificaciones Push</p>
+    <form method="POST" action="{{ url_for('preferences.toggle_notificaciones') }}">
+      <div class="form-group">
+        <label class="toggle-label">
+          <input type="checkbox" class="toggle-input" name="activas" value="1"
+            {% if prefs.notificaciones_activas %}checked{% endif %}
+            onchange="this.form.submit()">
+          <span>{{ 'Notificaciones activadas ✅' if prefs.notificaciones_activas else 'Notificaciones desactivadas ❌' }}</span>
+        </label>
+      </div>
+    </form>
+    <p style="font-size:.8rem;color:var(--text-muted);margin-top:1rem">
+      Recibirás alertas de touchdowns, lesiones, trades y eventos importantes de tu equipo favorito.
+    </p>
+  </div>
+
+  <!-- Resumen -->
+  <div class="card">
+    <p class="card-title">📋 Mi Configuración Actual</p>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-value" style="font-size:1rem">
+          {% if prefs.id_equipo_favorito %}
+            {{ equipos|selectattr('id_equipo','eq',prefs.id_equipo_favorito)|map(attribute='nombre')|first|default('—') }}
+          {% else %}Sin definir{% endif %}
+        </div>
+        <div class="stat-label">Equipo Favorito</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">{{ '🔔' if prefs.notificaciones_activas else '🔕' }}</div>
+        <div class="stat-label">Notificaciones</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function loadJugadores(idEquipo) {
+  const sel = document.getElementById('select-jugador');
+  if (!idEquipo) { sel.innerHTML = '<option>-- Primero elige un equipo --</option>'; return; }
+  fetch(`/preferences/api/jugadores/${idEquipo}`)
+    .then(r => r.json())
+    .then(data => {
+      sel.innerHTML = '<option value="">-- Selecciona jugador --</option>' +
+        data.map(j => `<option value="${j.id_jugador}">#${j.numero} ${j.nombre} (${j.posicion})</option>`).join('');
+    });
+}
+</script>
+{% endblock %}

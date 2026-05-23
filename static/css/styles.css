@@ -1,0 +1,289 @@
+/* ============================================================
+   NFL Countdown with Daniel — Estilos principales
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --nfl-blue:    #013369;
+  --nfl-red:     #d50a0a;
+  --nfl-gold:    #ffb612;
+  --nfl-dark:    #0a0a0a;
+  --nfl-gray:    #1e1e2e;
+  --nfl-card:    #16213e;
+  --nfl-border:  #2a2a4a;
+  --text-main:   #f0f0f0;
+  --text-muted:  #8888aa;
+  --success:     #00c853;
+  --danger:      #d50a0a;
+  --warning:     #ffb612;
+  --info:        #0288d1;
+  --radius:      12px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--nfl-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+/* ── NAVBAR ─────────────────────────────────────────────── */
+.navbar {
+  background: var(--nfl-blue);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+  border-bottom: 3px solid var(--nfl-red);
+}
+.nav-brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.nfl-shield { font-size: 1.8rem; }
+.nav-title  { font-family: 'Oswald', sans-serif; font-size: 1.3rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.nav-subtitle { color: var(--nfl-gold); font-weight: 400; }
+.nav-links  { list-style: none; display: flex; align-items: center; gap: .2rem; flex-wrap: wrap; }
+.nav-links a {
+  color: #dde; text-decoration: none; padding: .4rem .9rem;
+  border-radius: 6px; font-size: .9rem; font-weight: 500;
+  transition: background .2s, color .2s; position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: rgba(255,255,255,.12); color: var(--nfl-gold);
+}
+.btn-logout  { background: var(--nfl-red)!important; color: #fff!important; border-radius: 6px!important; }
+.btn-register{ background: var(--nfl-gold)!important; color: #000!important; border-radius: 6px!important; }
+.badge { background: var(--nfl-red); color: #fff; font-size: .65rem;
+  border-radius: 99px; padding: 1px 5px; margin-left: 4px; vertical-align: top; }
+
+/* ── FLASH ──────────────────────────────────────────────── */
+.flash-container { padding: .8rem 2rem; display: flex; flex-direction: column; gap: .4rem; }
+.flash { padding: .7rem 1.2rem; border-radius: 8px; font-size: .9rem; font-weight: 500; }
+.flash-success { background: #00c85322; border: 1px solid var(--success); color: #aaffcc; }
+.flash-danger  { background: #d50a0a22; border: 1px solid var(--danger);  color: #ffaaaa; }
+.flash-info    { background: #0288d122; border: 1px solid var(--info);    color: #aaddff; }
+.flash-warning { background: #ffb61222; border: 1px solid var(--warning); color: #ffeeaa; }
+
+/* ── LAYOUT ─────────────────────────────────────────────── */
+.main-content { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* ── COUNTDOWN HERO ─────────────────────────────────────── */
+.countdown-hero {
+  text-align: center; padding: 4rem 2rem 3rem;
+  background: linear-gradient(135deg, var(--nfl-blue) 0%, #0d1b40 50%, var(--nfl-gray) 100%);
+  border-radius: var(--radius); margin-bottom: 2rem;
+  border: 1px solid var(--nfl-border); box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.countdown-hero::before {
+  content: "🏈"; font-size: 14rem; position: absolute;
+  top: -2rem; right: -2rem; opacity: .04; pointer-events: none;
+}
+.countdown-phase {
+  display: inline-block; background: var(--nfl-red);
+  color: #fff; font-family: 'Oswald', sans-serif;
+  font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+  padding: .3rem 1.2rem; border-radius: 99px; margin-bottom: 1rem;
+}
+.countdown-hero h1 {
+  font-family: 'Oswald', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700; color: #fff; margin-bottom: .4rem;
+}
+.countdown-subtitle { color: var(--nfl-gold); font-size: 1rem; margin-bottom: 2.5rem; }
+.countdown-grid {
+  display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.countdown-unit {
+  background: rgba(0,0,0,.4); border: 2px solid var(--nfl-gold);
+  border-radius: var(--radius); padding: 1.2rem 1.6rem; min-width: 100px;
+  backdrop-filter: blur(4px);
+}
+.countdown-number {
+  font-family: 'Oswald', sans-serif; font-size: 3.5rem; font-weight: 700;
+  color: var(--nfl-gold); line-height: 1; display: block;
+}
+.countdown-label { font-size: .75rem; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--text-muted); margin-top: .4rem; }
+.countdown-objective { font-size: .85rem; color: var(--text-muted); margin-top: 1rem; }
+
+/* ── CARDS ──────────────────────────────────────────────── */
+.card {
+  background: var(--nfl-card); border: 1px solid var(--nfl-border);
+  border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);
+}
+.card-title {
+  font-family: 'Oswald', sans-serif; font-size: 1.2rem;
+  color: var(--nfl-gold); margin-bottom: 1rem; border-bottom: 1px solid var(--nfl-border);
+  padding-bottom: .6rem;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; }
+
+/* ── GAME CARD ──────────────────────────────────────────── */
+.game-card {
+  background: var(--nfl-card); border: 1px solid var(--nfl-border);
+  border-radius: var(--radius); padding: 1.2rem; transition: transform .2s, box-shadow .2s;
+  cursor: pointer;
+}
+.game-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+.game-card.live  { border-color: var(--nfl-red); box-shadow: 0 0 0 2px #d50a0a44; }
+.game-status {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: 1.5px;
+  font-weight: 700; margin-bottom: .8rem;
+}
+.status-en_vivo   { color: var(--nfl-red); }
+.status-programado{ color: var(--text-muted); }
+.status-finalizado{ color: var(--success); }
+.game-teams { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.team-info  { text-align: center; flex: 1; }
+.team-name  { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; }
+.team-alias { font-size: .75rem; color: var(--text-muted); }
+.team-score { font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--nfl-gold); }
+.game-vs    { font-size: .8rem; color: var(--text-muted); font-weight: 700; }
+.game-info  { font-size: .75rem; color: var(--text-muted); margin-top: .8rem; text-align: center; }
+
+/* ── LIVE BADGE ─────────────────────────────────────────── */
+.live-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--nfl-red); color: #fff; font-size: .7rem;
+  font-weight: 700; letter-spacing: 1px; padding: .2rem .7rem;
+  border-radius: 99px; text-transform: uppercase;
+}
+.live-badge::before { content: ""; width: 7px; height: 7px;
+  background: #fff; border-radius: 50%; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── FORMS ──────────────────────────────────────────────── */
+.form-container {
+  max-width: 420px; margin: 3rem auto;
+  background: var(--nfl-card); border: 1px solid var(--nfl-border);
+  border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow);
+}
+.form-logo { text-align: center; margin-bottom: 1.5rem; }
+.form-logo .nfl-icon { font-size: 3rem; }
+.form-logo h2 { font-family: 'Oswald', sans-serif; font-size: 1.6rem; color: var(--nfl-gold); }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: .85rem; color: var(--text-muted); margin-bottom: .4rem; }
+.form-control {
+  width: 100%; padding: .75rem 1rem; background: #0a0a1a;
+  border: 1px solid var(--nfl-border); border-radius: 8px;
+  color: var(--text-main); font-size: .95rem; transition: border-color .2s;
+}
+.form-control:focus { outline: none; border-color: var(--nfl-gold); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .5rem; padding: .75rem 1.5rem; border: none; border-radius: 8px;
+  font-size: .95rem; font-weight: 600; cursor: pointer; transition: opacity .2s, transform .1s;
+  text-decoration: none;
+}
+.btn:hover { opacity: .9; transform: translateY(-1px); }
+.btn-primary { background: var(--nfl-blue); color: #fff; width: 100%; }
+.btn-danger  { background: var(--nfl-red); color: #fff; }
+.btn-gold    { background: var(--nfl-gold); color: #000; }
+.btn-sm      { padding: .4rem .9rem; font-size: .8rem; }
+.form-link   { text-align: center; margin-top: 1rem; font-size: .85rem; color: var(--text-muted); }
+.form-link a { color: var(--nfl-gold); text-decoration: none; }
+
+/* ── TABLA ──────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+thead th {
+  background: var(--nfl-blue); color: var(--nfl-gold);
+  font-family: 'Oswald', sans-serif; font-size: .8rem; letter-spacing: 1px;
+  text-transform: uppercase; padding: .7rem 1rem; text-align: left;
+}
+tbody tr { border-bottom: 1px solid var(--nfl-border); transition: background .15s; }
+tbody tr:hover { background: rgba(255,255,255,.03); }
+tbody td { padding: .65rem 1rem; color: var(--text-main); }
+
+/* ── WEEK NAV ───────────────────────────────────────────── */
+.week-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;
+}
+.week-title { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: #fff; }
+.week-dates { font-size: .8rem; color: var(--text-muted); }
+.week-btn {
+  background: var(--nfl-card); border: 1px solid var(--nfl-border);
+  color: var(--nfl-gold); padding: .5rem 1.2rem; border-radius: 8px;
+  text-decoration: none; font-size: .9rem; font-weight: 600;
+  transition: background .2s;
+}
+.week-btn:hover { background: var(--nfl-blue); }
+
+/* ── SECTION HEADER ─────────────────────────────────────── */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; padding-bottom: .8rem;
+  border-bottom: 2px solid var(--nfl-red);
+}
+.section-title { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: #fff; }
+
+/* ── STAT BOX ───────────────────────────────────────────── */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 1rem; }
+.stat-box  {
+  background: var(--nfl-gray); border-radius: 10px; padding: 1rem;
+  text-align: center; border: 1px solid var(--nfl-border);
+}
+.stat-value { font-family: 'Oswald', sans-serif; font-size: 2rem; color: var(--nfl-gold); }
+.stat-label { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: .3rem; }
+
+/* ── NOTIFICATION ITEM ──────────────────────────────────── */
+.notif-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem; border-radius: 10px; border: 1px solid var(--nfl-border);
+  margin-bottom: .8rem; background: var(--nfl-card);
+  transition: background .2s;
+}
+.notif-item.unread { border-color: var(--nfl-gold); background: #ffb61208; }
+.notif-icon { font-size: 1.5rem; flex-shrink: 0; }
+.notif-body { flex: 1; }
+.notif-msg  { font-size: .9rem; margin-bottom: .3rem; }
+.notif-date { font-size: .75rem; color: var(--text-muted); }
+
+/* ── EMPTY STATE ────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+.empty-state .icon { font-size: 4rem; margin-bottom: 1rem; }
+.empty-state h3 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: #fff; margin-bottom: .5rem; }
+
+/* ── SELECT / INPUT ─────────────────────────────────────── */
+select.form-control { cursor: pointer; }
+.filter-bar { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.5rem; align-items: center; }
+.filter-bar input, .filter-bar select { max-width: 220px; }
+
+/* ── PREFS ──────────────────────────────────────────────── */
+.prefs-section { margin-bottom: 2rem; }
+.team-logo-placeholder {
+  width: 60px; height: 60px; background: var(--nfl-blue);
+  border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 1.5rem; border: 2px solid var(--nfl-gold);
+}
+
+/* ── TOGGLE ─────────────────────────────────────────────── */
+.toggle-label { display: flex; align-items: center; gap: .8rem; cursor: pointer; }
+.toggle-input { width: 44px; height: 24px; appearance: none; background: var(--nfl-border);
+  border-radius: 99px; position: relative; cursor: pointer; transition: background .2s; }
+.toggle-input:checked { background: var(--success); }
+.toggle-input::after { content: ""; position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: left .2s; }
+.toggle-input:checked::after { left: 23px; }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+.footer {
+  text-align: center; padding: 1.2rem; font-size: .78rem;
+  color: var(--text-muted); border-top: 1px solid var(--nfl-border);
+  background: #050510;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar { padding: 0 1rem; height: auto; flex-wrap: wrap; gap: .5rem; padding-block: .7rem; }
+  .nav-links { gap: .1rem; }
+  .main-content { padding: 1rem; }
+  .countdown-grid { gap: .8rem; }
+  .countdown-unit { min-width: 75px; padding: .8rem 1rem; }
+  .countdown-number { font-size: 2.4rem; }
+}

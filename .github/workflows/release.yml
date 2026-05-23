@@ -1,0 +1,53 @@
+# ============================================================
+# .github/workflows/release.yml
+# Workflow: Release automático
+# Descripción: Cuando se hace merge a main, crea un resumen
+#              del release con los cambios incluidos.
+# ============================================================
+
+name: 🚀 NFL Countdown — Release
+
+on:
+  push:
+    branches:
+      - main   # Solo cuando llega código a main (via merge)
+
+jobs:
+
+  release-summary:
+    name: 📋 Crear resumen del Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Necesario para ver todo el historial
+
+      - name: 🐍 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 📦 Instalar dependencias
+        run: pip install flask werkzeug requests python-dotenv pytest
+
+      - name: ✅ Tests finales antes del release
+        run: pytest tests/ -v
+        env:
+          FLASK_ENV: testing
+          SECRET_KEY: release-secret-key
+
+      - name: 📋 Resumen del commit
+        run: |
+          echo "## 🏈 NFL Countdown with Daniel — Nuevo Release"
+          echo ""
+          echo "### Commit:"
+          echo "  SHA:     ${{ github.sha }}"
+          echo "  Autor:   ${{ github.actor }}"
+          echo "  Mensaje: ${{ github.event.head_commit.message }}"
+          echo ""
+          echo "### Últimos 5 commits en main:"
+          git log --oneline -5
+          echo ""
+          echo "### ✅ Todos los tests pasaron — listo para producción"

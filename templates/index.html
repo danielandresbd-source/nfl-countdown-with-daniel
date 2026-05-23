@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}NFL Countdown 2025 — with Daniel{% endblock %}
+{% block content %}
+<div class="countdown-hero">
+  <span class="countdown-phase">{{ countdown.fase.replace('_',' ') }}</span>
+  <h1>{{ countdown.icono }} {{ countdown.etiqueta }}</h1>
+  {% if countdown.subtitulo %}
+    <p class="countdown-subtitle">{{ countdown.subtitulo }}</p>
+  {% endif %}
+  <div class="countdown-grid" id="countdown-grid">
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-dias">{{ countdown.tiempo.dias }}</span>
+      <span class="countdown-label">Días</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-horas">{{ "%02d"|format(countdown.tiempo.horas) }}</span>
+      <span class="countdown-label">Horas</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-min">{{ "%02d"|format(countdown.tiempo.minutos) }}</span>
+      <span class="countdown-label">Minutos</span>
+    </div>
+    <div class="countdown-unit">
+      <span class="countdown-number" id="cd-seg">{{ "%02d"|format(countdown.tiempo.segundos) }}</span>
+      <span class="countdown-label">Segundos</span>
+    </div>
+  </div>
+  <p class="countdown-objective">🗓 {{ countdown.objetivo_str }}</p>
+</div>
+
+<!-- Info rápida -->
+<div class="grid-2" style="margin-top:2rem">
+  <div class="card">
+    <p class="card-title">📅 Fechas Clave · Temporada 2025</p>
+    <table>
+      <tbody>
+        <tr><td>🏟 Hall of Fame Game</td><td style="color:var(--nfl-gold)">31 Jul 2025</td></tr>
+        <tr><td>🏈 Inicio Temporada Regular</td><td style="color:var(--nfl-gold)">4 Sep 2025</td></tr>
+        <tr><td>🎯 Kickoff: Cowboys @ Eagles</td><td style="color:var(--nfl-gold)">4 Sep · 8:20 PM ET</td></tr>
+        <tr><td>🏆 Inicio Playoffs</td><td style="color:var(--nfl-gold)">10 Ene 2026</td></tr>
+        <tr><td>🦅 Super Bowl LX</td><td style="color:var(--nfl-gold)">8 Feb 2026</td></tr>
+        <tr><td>📍 Sede Super Bowl</td><td style="color:var(--nfl-gold)">Levi's Stadium, Santa Clara CA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <p class="card-title">⚡ Acceso Rápido</p>
+    <div style="display:flex;flex-direction:column;gap:.8rem">
+      <a href="{{ url_for('live.index') }}" class="btn btn-danger">🔴 Ver Partidos en Vivo</a>
+      <a href="{{ url_for('calendar.index') }}" class="btn btn-primary">📅 Calendario de Partidos</a>
+      <a href="{{ url_for('stats.index') }}" class="btn" style="background:var(--nfl-gray);border:1px solid var(--nfl-border)">📊 Estadísticas NFL</a>
+      <a href="{{ url_for('preferences.index') }}" class="btn btn-gold">⭐ Configurar Favoritos</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Actualiza el countdown cada segundo usando la API local
+let totalSeg = {{ countdown.tiempo.total_segundos }};
+const pad = n => String(n).padStart(2,'0');
+
+function tick() {
+  if (totalSeg <= 0) { location.reload(); return; }
+  totalSeg--;
+  const d = Math.floor(totalSeg / 86400);
+  const h = Math.floor((totalSeg % 86400) / 3600);
+  const m = Math.floor((totalSeg % 3600) / 60);
+  const s = totalSeg % 60;
+  document.getElementById('cd-dias').textContent  = d;
+  document.getElementById('cd-horas').textContent = pad(h);
+  document.getElementById('cd-min').textContent   = pad(m);
+  document.getElementById('cd-seg').textContent   = pad(s);
+}
+setInterval(tick, 1000);
+</script>
+{% endblock %}

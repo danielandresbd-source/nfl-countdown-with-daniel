@@ -2,55 +2,54 @@
 # tests/test_auth.py — Tests de autenticación
 # NFL Countdown with Daniel
 # ============================================================
-import sys, os, importlib.util
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-
-spec = importlib.util.spec_from_file_location('main_app', os.path.join(os.path.dirname(__file__), '..', 'app.py'))
-mod  = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(mod)
-
+# tests/test_auth.py
 import pytest
 
-@pytest.fixture
-def client():
-    app = mod.create_app('testing')
-    app.config['DATABASE_URI'] = ':memory:'
-    with app.test_client() as c:
-        yield c
+def test_login_page_carga(client):
+    assert client.get('/auth/login').status_code == 200
 
-def test_login_page_loads(client):
-    r = client.get('/auth/login')
-    assert r.status_code == 200
+def test_register_page_carga(client):
+    assert client.get('/auth/register').status_code == 200
 
-def test_register_page_loads(client):
-    r = client.get('/auth/register')
-    assert r.status_code == 200
-
-def test_register_and_login(client):
-    # Registro
+def test_registro_exitoso(client):
     r = client.post('/auth/register', data={
-        'nombre': 'Daniel Test',
-        'correo': 'daniel@test.com',
-        'contrasena': 'Test1234'
+        'nombre': 'Daniel Brito', 'correo': 'daniel@nfl.com', 'contrasena': 'Test1234'
     }, follow_redirects=True)
     assert r.status_code == 200
 
-    # Login
-    r = client.post('/auth/login', data={
-        'correo': 'daniel@test.com',
-        'contrasena': 'Test1234'
-    }, follow_redirects=True)
-    assert r.status_code == 200
-
-def test_login_bad_password(client):
+def test_login_exitoso(client):
     client.post('/auth/register', data={
-        'nombre': 'Daniel','correo': 'x@x.com','contrasena': 'Pass1234'
+        'nombre': 'Daniel Brito', 'correo': 'login@nfl.com', 'contrasena': 'Test1234'
     })
     r = client.post('/auth/login', data={
-        'correo': 'x@x.com', 'contrasena': 'wrongpass'
+        'correo': 'login@nfl.com', 'contrasena': 'Test1234'
     }, follow_redirects=True)
     assert r.status_code == 200
 
-def test_redirect_sin_login(client):
-    r = client.get('/countdown/')
-    assert r.status_code == 302  # Redirige al login
+def test_login_contrasena_incorrecta(client):
+    client.post('/auth/register', data={
+        'nombre': 'Daniel Brito', 'correo': 'wrong@nfl.com', 'contrasena': 'Test1234'
+    })
+    r = client.post('/auth/login', data={
+        'correo': 'wrong@nfl.com', 'contrasena': 'MalaClave99'
+    }, follow_redirects=True)
+    assert r.status_code == 200
+    assert b'incorrectas' in r.data
+
+def test_redirige_sin_login(client):
+    assert client.get('/countdown/').status_code == 302
+
+def test_registro_correo_duplicado(client):
+    data = {'nombre': 'Daniel Brito', 'correo': 'dup@nfl.com', 'contrasena': 'Test1234'}
+    client.post('/auth/register', data=data)
+    r = client.post('/auth/register', data=data, follow_redirects=True)
+    assert r.status_code == 200
+    assert b'registrado' in r.data
+
+def test_logout(client):
+    client.post('/auth/register', data={
+        'nombre': 'Daniel Brito', 'correo': 'out@nfl.com', 'contrasena': 'Test1234'
+    })
+    client.post('/auth/login', data={'correo': 'out@nfl.com', 'contrasena': 'Test1234'})
+    r = client.get('/auth/logout', follow_redirects=True)
+    assert r.status_code == 200

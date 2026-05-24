@@ -7,7 +7,7 @@
 
 import time
 import requests
-from typing import Any, Optional
+from typing import Optional
 from flask import current_app
 
 from app.cache.cache_manager import cache
@@ -40,10 +40,10 @@ def get_data(endpoint: str, params: Optional[dict] = None) -> dict:
         return dato_cacheado
 
     # ── 2. Verificar si tenemos API key configurada ──────────
-    api_key  = current_app.config.get("NFL_API_KEY", "")
+    api_key = current_app.config.get("NFL_API_KEY", "")
     base_url = current_app.config.get("NFL_API_BASE_URL", "")
-    timeout  = current_app.config.get("NFL_API_TIMEOUT", 10)
-    max_ret  = current_app.config.get("NFL_API_MAX_RETRIES", 3)
+    timeout = current_app.config.get("NFL_API_TIMEOUT", 10)
+    max_ret = current_app.config.get("NFL_API_MAX_RETRIES", 3)
 
     if not api_key:
         logger_api.warning("NFL_API_KEY no configurada. Retornando datos mock.")
@@ -57,12 +57,7 @@ def get_data(endpoint: str, params: Optional[dict] = None) -> dict:
         try:
             logger_api.info(f"[API REQUEST] {url} (intento {intento + 1}/{max_ret})")
 
-            respuesta = requests.get(
-                url,
-                headers=headers,
-                params=params or {},
-                timeout=timeout
-            )
+            respuesta = requests.get(url, headers=headers, params=params or {}, timeout=timeout)
             respuesta.raise_for_status()  # Lanza excepción si status >= 400
 
             dato = respuesta.json()
@@ -136,7 +131,7 @@ def _datos_mock(endpoint: str) -> dict:
                     "quarter": 3,
                     "clock": "8:42",
                     "possession": "KC",
-                    "venue": {"name": "Arrowhead Stadium"}
+                    "venue": {"name": "Arrowhead Stadium"},
                 }
             ]
         }
@@ -152,7 +147,7 @@ def _datos_mock(endpoint: str) -> dict:
                     "away": {"name": "Baltimore Ravens"},
                     "home_points": None,
                     "away_points": None,
-                    "venue": {"name": "Arrowhead Stadium"}
+                    "venue": {"name": "Arrowhead Stadium"},
                 }
                 for i in range(1, 9)
             ]

@@ -49,18 +49,18 @@ def formatear_countdown(diferencia: timedelta) -> dict:
         return {"dias": 0, "horas": 0, "minutos": 0, "segundos": 0, "total_segundos": 0}
 
     total_segundos = int(diferencia.total_seconds())
-    dias    = total_segundos // 86400
-    resto   = total_segundos % 86400
-    horas   = resto // 3600
-    resto   = resto % 3600
+    dias = total_segundos // 86400
+    resto = total_segundos % 86400
+    horas = resto // 3600
+    resto = resto % 3600
     minutos = resto // 60
     segundos = resto % 60
 
     return {
-        "dias":          dias,
-        "horas":         horas,
-        "minutos":       minutos,
-        "segundos":      segundos,
+        "dias": dias,
+        "horas": horas,
+        "minutos": minutos,
+        "segundos": segundos,
         "total_segundos": total_segundos,
     }
 

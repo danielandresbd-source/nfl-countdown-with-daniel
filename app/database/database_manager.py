@@ -7,10 +7,10 @@
 
 import sqlite3
 import os
-from typing import Optional, List, Any
+from typing import Optional, List
+
 
 from app.utils.helpers import logger_error
-
 
 # ── Variable global de configuración ────────────────────────
 _DATABASE_URI: str = "database/nfl_countdown.db"
@@ -39,8 +39,8 @@ def obtener_conexion() -> sqlite3.Connection:
     """
     try:
         conn = sqlite3.connect(_DATABASE_URI, timeout=30, check_same_thread=False)
-        conn.row_factory = sqlite3.Row          # Acceso por nombre de columna
-        conn.execute("PRAGMA journal_mode=WAL") # Mejor concurrencia
+        conn.row_factory = sqlite3.Row  # Acceso por nombre de columna
+        conn.execute("PRAGMA journal_mode=WAL")  # Mejor concurrencia
         conn.execute("PRAGMA foreign_keys=ON")  # Integridad referencial
         return conn
     except sqlite3.Error as e:
@@ -116,6 +116,7 @@ def init_db() -> None:
     Es idempotente: no falla si las tablas ya existen.
     """
     from app.database.models import SCHEMA_SQL
+
     conn = obtener_conexion()
     try:
         conn.executescript(SCHEMA_SQL)

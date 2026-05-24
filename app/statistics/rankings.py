@@ -11,15 +11,15 @@ from app.utils.constants import TTL_SEASON_STATS
 
 # Mapa de categoría legible → nombre de columna SQL (whitelist de seguridad)
 CATEGORIAS_VALIDAS = {
-    "pase":         "yardas_pase",
-    "carrera":      "yardas_terrestre",
-    "recepcion":    "yardas_recepcion",
-    "touchdowns":   "touchdowns",
-    "sacks":        "sacks",
+    "pase": "yardas_pase",
+    "carrera": "yardas_terrestre",
+    "recepcion": "yardas_recepcion",
+    "touchdowns": "touchdowns",
+    "sacks": "sacks",
     "intercepciones": "intercepciones",
-    "tackles":      "tackles",
-    "recepciones":  "recepciones",
-    "field_goals":  "field_goals_anotados",
+    "tackles": "tackles",
+    "recepciones": "recepciones",
+    "field_goals": "field_goals_anotados",
 }
 
 

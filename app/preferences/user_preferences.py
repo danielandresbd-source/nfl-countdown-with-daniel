@@ -32,8 +32,8 @@ def obtener_preferencias(id_usuario: int) -> dict:
     queries.crear_preferencias_defecto(id_usuario)
     return {
         "notificaciones_activas": 1,
-        "id_equipo_favorito":     None,
-        "id_jugador_favorito":    None,
+        "id_equipo_favorito": None,
+        "id_jugador_favorito": None,
     }
 
 
@@ -96,7 +96,9 @@ def obtener_equipos_disponibles() -> list:
 def obtener_jugadores_equipo(id_equipo: int) -> list:
     """Retorna los jugadores de un equipo para el selector de favoritos."""
     filas = db.ejecutar_lectura(
-        "SELECT id_jugador, nombre, posicion, numero FROM jugadores WHERE id_equipo = ? ORDER BY posicion, nombre",
-        (id_equipo,)
+        "SELECT id_jugador, nombre, posicion, numero "
+        "FROM jugadores WHERE id_equipo = ? "
+        "ORDER BY posicion, nombre",
+        (id_equipo,),
     )
     return [dict(f) for f in filas]

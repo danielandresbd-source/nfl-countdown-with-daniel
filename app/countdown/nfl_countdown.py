@@ -9,61 +9,62 @@ from app.utils.date_utils import formatear_countdown
 
 
 def calcular_countdown() -> dict:
-    ahora  = datetime.now(timezone.utc)
+    ahora = datetime.now(timezone.utc)
     fechas = obtener_fechas_temporada_actual()
 
     if ahora < fechas["inicio_pretemporada"]:
-        fase     = "OFFSEASON"
+        fase = "OFFSEASON"
         objetivo = fechas["inicio_pretemporada"]
         etiqueta = "Inicio de Pretemporada NFL 2025"
         subtitulo = "Hall of Fame Game · LA Chargers vs Detroit Lions"
-        icono    = "🏈"
+        icono = "🏈"
         en_curso = False
 
     elif ahora < fechas["inicio_regular"]:
-        fase     = "PRETEMPORADA"
+        fase = "PRETEMPORADA"
         objetivo = fechas["primer_kickoff"]
         etiqueta = "Primer Kickoff · Temporada Regular 2025"
         subtitulo = fechas.get("kickoff_descripcion", "")
-        icono    = "🎉"
+        icono = "🎉"
         en_curso = True
 
     elif ahora < fechas["inicio_playoffs"]:
-        fase     = "TEMPORADA_REGULAR"
+        fase = "TEMPORADA_REGULAR"
         objetivo = fechas["inicio_playoffs"]
         etiqueta = "Inicio de Playoffs NFL 2025"
         subtitulo = "¡Wild Card Weekend!"
-        icono    = "🏆"
+        icono = "🏆"
         en_curso = True
 
     elif ahora < fechas["super_bowl"]:
-        fase     = "PLAYOFFS"
+        fase = "PLAYOFFS"
         objetivo = fechas["super_bowl"]
         etiqueta = "Super Bowl LX"
         subtitulo = fechas.get("super_bowl_sede", "")
-        icono    = "🦅"
+        icono = "🦅"
         en_curso = True
 
     else:
         from app.countdown.season_dates import TEMPORADAS
+
         anio_sig = ahora.year + (1 if ahora.month >= 7 else 0)
         sig = TEMPORADAS.get(anio_sig, TEMPORADAS[2026])
-        fase     = "POST_SUPERBOWL"
+        fase = "POST_SUPERBOWL"
         objetivo = sig["inicio_pretemporada"]
         etiqueta = f"Temporada NFL {anio_sig}"
         subtitulo = "¡Nos vemos la próxima temporada!"
-        icono    = "🔄"
+        icono = "🔄"
         en_curso = False
 
     diferencia = objetivo - ahora
     tiempo = formatear_countdown(diferencia)
 
     return {
-        "fase":        fase,
-        "etiqueta":    etiqueta,
-        "subtitulo":   subtitulo,
-        "icono":       icono,
+        "fase": fase,
+        "etiqueta": etiqueta,
+        "subtitulo": subtitulo,
+        "icono": icono,
         "objetivo_str": objetivo.strftime("%d %b %Y — %H:%M UTC"),
-        "tiempo":      tiempo,
-        "en_curso":    en_curso,
+        "tiempo": tiempo,
+        "en_curso": en_curso,
     }

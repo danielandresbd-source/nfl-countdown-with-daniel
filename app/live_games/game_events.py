@@ -32,13 +32,13 @@ def obtener_eventos_partido(id_partido: str) -> list:
     for jugada in datos_api.get("plays", []):
         tipo = _clasificar_evento(jugada.get("play_type", ""))
         evento = {
-            "tipo":        tipo,
+            "tipo": tipo,
             "descripcion": jugada.get("description", ""),
-            "tiempo":      jugada.get("clock", ""),
-            "cuarto":      jugada.get("quarter", 0),
-            "equipo":      jugada.get("offense_team", ""),
-            "yardas":      jugada.get("yards", 0),
-            "es_critico":  tipo in EVENTOS_CRITICOS,
+            "tiempo": jugada.get("clock", ""),
+            "cuarto": jugada.get("quarter", 0),
+            "equipo": jugada.get("offense_team", ""),
+            "yardas": jugada.get("yards", 0),
+            "es_critico": tipo in EVENTOS_CRITICOS,
         }
         eventos.append(evento)
 
@@ -53,18 +53,18 @@ def obtener_eventos_partido(id_partido: str) -> list:
 def _clasificar_evento(play_type: str) -> str:
     """Mapea el tipo de jugada de la API a un tipo de evento interno."""
     MAPA = {
-        "passing_touchdown":   "touchdown",
-        "rushing_touchdown":   "touchdown",
-        "kick_return_td":      "touchdown",
-        "punt_return_td":      "touchdown",
-        "fumble_recovery_td":  "fumble_return_td",
-        "field_goal_good":     "field_goal",
-        "field_goal_missed":   "field_goal_fallado",
+        "passing_touchdown": "touchdown",
+        "rushing_touchdown": "touchdown",
+        "kick_return_td": "touchdown",
+        "punt_return_td": "touchdown",
+        "fumble_recovery_td": "fumble_return_td",
+        "field_goal_good": "field_goal",
+        "field_goal_missed": "field_goal_fallado",
         "interception_return": "interception",
-        "sack":                "sack",
-        "fumble":              "fumble",
-        "punt":                "punt",
-        "kickoff":             "kickoff",
+        "sack": "sack",
+        "fumble": "fumble",
+        "punt": "punt",
+        "kickoff": "kickoff",
     }
     return MAPA.get(play_type.lower(), "jugada")
 
@@ -76,6 +76,7 @@ def _notificar_evento_critico(id_partido: str, evento: dict) -> None:
     """
     try:
         from app.notifications.notification_manager import notificar_evento_critico
+
         notificar_evento_critico(id_partido, evento)
     except Exception:
         pass  # Las notificaciones no deben interrumpir el flujo principal

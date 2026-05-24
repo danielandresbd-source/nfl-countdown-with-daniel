@@ -102,13 +102,15 @@ CREATE TABLE IF NOT EXISTS fcm_tokens (
 );
 """
 
+
 class User:
     """Modelo de usuario simple (sin Flask-Login)."""
+
     def __init__(self, row):
-        self.id              = row["id_usuario"]
-        self.nombre          = row["nombre"]
-        self.correo          = row["correo"]
-        self.password_hash   = row["password_hash"]
+        self.id = row["id_usuario"]
+        self.nombre = row["nombre"]
+        self.correo = row["correo"]
+        self.password_hash = row["password_hash"]
         self.proveedor_oauth = row["proveedor_oauth"]
 
     @classmethod
@@ -118,5 +120,7 @@ class User:
 
     @classmethod
     def get_by_correo(cls, correo):
-        fila = db.ejecutar_lectura_uno("SELECT * FROM usuarios WHERE correo=?", (correo.lower().strip(),))
+        fila = db.ejecutar_lectura_uno(
+            "SELECT * FROM usuarios WHERE correo=?", (correo.lower().strip(),)
+        )
         return cls(fila) if fila else None

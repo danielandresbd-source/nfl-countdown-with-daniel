@@ -1,3 +1,4 @@
+# Módulo de registro — revisado y validado
 from werkzeug.security import generate_password_hash
 from app.utils.validators import validar_correo, validar_contrasena, validar_nombre
 from app.database import queries

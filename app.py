@@ -1,10 +1,10 @@
 # ============================================================
 # app.py — Punto de entrada NFL Countdown with Daniel
 # ============================================================
+# app.py — Punto de entrada NFL Countdown with Daniel
 import os
 from flask import Flask, redirect, url_for
 from config import config_map
-from app.database.database_manager import init_db
 from app.cache.cache_manager import CacheManager
 
 cache_manager = CacheManager()
@@ -16,15 +16,19 @@ def create_app(entorno=None):
     app.config.from_object(config_map.get(entorno, config_map["default"]))
     cache_manager.init_app(app)
 
-    # Filtros Jinja2 personalizados
     @app.template_filter('enumerate')
     def jinja_enumerate(iterable):
         return enumerate(iterable)
 
+    # Configurar DB — no sobreescribir si ya fue configurada por los tests
+    from app.database import database_manager as dm
+    if dm._DATABASE_URI == "database/nfl_countdown.db":
+        dm.configure(app.config.get("DATABASE_URI", "database/nfl_countdown.db"))
+
     with app.app_context():
-        from app.database import database_manager as dm
-        dm.configure(app.config["DATABASE_URI"])
+        from app.database.database_manager import init_db
         init_db()
+
     _register_blueprints(app)
 
     @app.route("/")

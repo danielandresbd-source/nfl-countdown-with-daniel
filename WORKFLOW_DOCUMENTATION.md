@@ -1,4 +1,4 @@
-# 📘 Documentación de Workflows — NFL Countdown with Daniel
+# Documentación de Workflows — NFL Countdown with Daniel
 
 **Autor:** Daniel Andrés Brito Durán  
 **Asignatura:** Software Development Lifecycles  
@@ -97,7 +97,7 @@ tipo(scope): descripción breve
 | `test` | Añadir o modificar tests |
 | `chore` | Mantenimiento, actualizar dependencias |
 
-✅ Ejemplos válidos:
+ Ejemplos válidos:
 ```
 feat(calendar): agregar filtro por conferencia AFC/NFC
 fix(countdown): corregir cálculo de semana cuando es offseason
@@ -105,7 +105,7 @@ docs: actualizar README con guía de instalación
 test(auth): añadir tests de recuperación de contraseña
 ```
 
-❌ Ejemplos inválidos:
+ Ejemplos inválidos:
 ```
 cambios varios
 update
@@ -148,17 +148,17 @@ Las **Branch Protection Rules** son reglas que GitHub impone para proteger ramas
 
 | Opción | Qué hace | Activar |
 |--------|----------|---------|
-| **Require a pull request before merging** | Nadie puede subir directo a main, obligatorio PR | ✅ SÍ |
-| **Require status checks to pass** | Los workflows de CI deben pasar antes del merge | ✅ SÍ |
-| **Require branches to be up to date** | La rama debe estar actualizada con main antes del merge | ✅ SÍ |
-| **Do not allow bypassing the above settings** | Ni el admin puede saltarse las reglas | ✅ SÍ |
+| **Require a pull request before merging** | Nadie puede subir directo a main, obligatorio PR |  SÍ |
+| **Require status checks to pass** | Los workflows de CI deben pasar antes del merge |  SÍ |
+| **Require branches to be up to date** | La rama debe estar actualizada con main antes del merge |  SÍ |
+| **Do not allow bypassing the above settings** | Ni el admin puede saltarse las reglas |  SÍ |
 
 #### Status checks requeridos (dentro de "Require status checks"):
 Busca y añade estos checks (son los nombres de los jobs en los workflows):
-- `🧪 Run Tests (Python 3.12)`
-- `🔎 Code Quality Check`
-- `🔒 Security Check`
-- `✅ Validar título del Pull Request`
+- `Run Tests (Python 3.12)`
+- `Code Quality Check`
+- `Security Check`
+- `Validar título del Pull Request`
 
 6. Clic en **Create** para guardar.
 
@@ -192,11 +192,11 @@ Este es el proceso que debe seguir cualquier cambio en el proyecto:
 
 5. CHECKS AUTOMÁTICOS
    GitHub Actions ejecuta automáticamente:
-   ✅ Formato del título
-   ✅ Descripción presente
-   ✅ Tests pasan en Python 3.10, 3.11 y 3.12
-   ✅ Sin credenciales expuestas
-   ✅ Sin errores de sintaxis
+    Formato del título
+    Descripción presente
+    Tests pasan en Python 3.10, 3.11 y 3.12
+    Sin credenciales expuestas
+    Sin errores de sintaxis
 
 6. MERGE A DEVELOP
    → Si todos los checks pasan → merge

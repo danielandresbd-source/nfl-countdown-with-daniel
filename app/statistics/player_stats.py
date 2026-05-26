@@ -1,9 +1,9 @@
 # ============================================================
 # app/statistics/player_stats.py — Estadísticas individuales
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from typing import Optional
 

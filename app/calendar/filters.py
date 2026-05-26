@@ -1,8 +1,7 @@
 # ============================================================
 # app/calendar/filters.py — Filtros para el calendario de partidos
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 from typing import Optional

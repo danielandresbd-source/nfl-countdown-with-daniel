@@ -1,9 +1,9 @@
 # ============================================================
 # app/live_games/game_events.py — Eventos de partido en vivo
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from app.api import api_client
 from app.cache.cache_manager import cache

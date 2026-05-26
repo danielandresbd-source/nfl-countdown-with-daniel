@@ -1,8 +1,7 @@
 # ============================================================
 # app/notifications/push_notifications.py — Envío vía Firebase FCM
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 # app/notifications/push_notifications.py — Envío vía Firebase FCM

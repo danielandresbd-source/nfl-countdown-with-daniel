@@ -1,9 +1,9 @@
 # ============================================================
 # app/statistics/team_stats.py — Estadísticas colectivas de equipo
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from typing import Optional
 from app.database import database_manager as db

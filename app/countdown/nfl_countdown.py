@@ -1,8 +1,9 @@
 # ============================================================
 # app/countdown/nfl_countdown.py — Cuenta regresiva NFL 2025
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 from datetime import datetime, timezone
 from app.countdown.season_dates import obtener_fechas_temporada_actual
 from app.utils.date_utils import formatear_countdown

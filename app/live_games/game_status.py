@@ -1,9 +1,9 @@
 # ============================================================
 # app/live_games/game_status.py — Estado detallado de un partido
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 # app/live_games/game_status.py — Estado detallado de un partido
 from app.api import api_client

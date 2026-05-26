@@ -1,20 +1,19 @@
 # ============================================================
 # .github/workflows/ci.yml
 # Workflow: Integración Continua (CI)
-# Descripción: Ejecuta tests automáticamente en cada push
-#              y en cada Pull Request hacia main o develop.
-# Autor: Daniel Andrés Brito Durán
+# Descripción: Este nos ayuda a ejecutar tests automáticamente en cada push y en cada Pull Request hacia main o develop.
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
-name: 🏈 NFL Countdown — CI Tests
+name: NFL Countdown — CI Tests
 
 # ── Cuándo se ejecuta este workflow ──────────────────────────
 on:
   push:
     branches:
-      - main        # Cada vez que subes código a main
-      - develop     # Cada vez que subes código a develop
-      - "feature/*" # Cualquier rama que empiece con feature/
+      - main        # Cada vez que se sube código a main
+      - develop     # Cada vez que se sube código a develop
+      - "feature/*" # Cualquier rama que se empiece con feature/
   pull_request:
     branches:
       - main        # Cuando alguien abre un PR hacia main
@@ -25,7 +24,7 @@ jobs:
 
   # ── JOB 1: Ejecutar los tests ─────────────────────────────
   test:
-    name: 🧪 Run Tests (Python ${{ matrix.python-version }})
+    name:  Run Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest   # Se ejecuta en un servidor Linux de GitHub
 
     # Matrix: prueba en múltiples versiones de Python
@@ -36,24 +35,24 @@ jobs:
     steps:
 
       # 1. Descargar el código del repositorio
-      - name: 📥 Checkout código
+      - name: Clonar repositorio NFL Countdown
         uses: actions/checkout@v4
 
       # 2. Instalar la versión de Python que toca
-      - name: 🐍 Configurar Python ${{ matrix.python-version }}
+      - name: Configurar Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
           cache: "pip"   # Guarda caché de dependencias para ir más rápido
 
       # 3. Instalar dependencias del proyecto
-      - name: 📦 Instalar dependencias
+      - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
           pip install flask werkzeug requests python-dotenv pytest pytest-cov
 
       # 4. Verificar que el código importa correctamente (smoke test)
-      - name: 🔍 Smoke test — verificar imports
+      - name: Smoke test — verificar imports
         run: |
           python -c "
           import sys
@@ -62,12 +61,12 @@ jobs:
           from app.countdown.nfl_countdown import calcular_countdown
           from app.calendar.schedule import obtener_calendario_semanal
           from app.cache.cache_manager import CacheManager
-          print('✅ Todos los imports correctos')
+          print('Todos los imports correctos')
           print(f'   Temporada: {TEMPORADA_ACTUAL}')
           "
 
       # 5. Verificar el countdown con fechas reales
-      - name: ⏱ Test countdown NFL 2025
+      - name: Test countdown NFL 2025
         run: |
           python -c "
           import sys; sys.path.insert(0,'.')
@@ -77,11 +76,11 @@ jobs:
           assert 'tiempo'  in cd, 'Falta campo tiempo'
           assert 'etiqueta' in cd, 'Falta campo etiqueta'
           assert cd['tiempo']['total_segundos'] >= 0, 'Tiempo negativo'
-          print(f'✅ Countdown OK: {cd[\"etiqueta\"]} — {cd[\"tiempo\"][\"dias\"]}d')
+          print(f'Countdown OK: {cd[\"etiqueta\"]} — {cd[\"tiempo\"][\"dias\"]}d')
           "
 
       # 6. Verificar el calendario con datos reales
-      - name: 📅 Test calendario NFL 2025
+      - name: Test calendario NFL 2025
         run: |
           python -c "
           import sys; sys.path.insert(0,'.')
@@ -95,12 +94,12 @@ jobs:
               for semana in [1, 7, 12, 18]:
                   p = obtener_calendario_semanal(semana, 2025)
                   assert len(p) == 16, f'Semana {semana}: esperado 16, obtenido {len(p)}'
-                  print(f'  ✅ Semana {semana}: {len(p)} partidos — {p[0][\"equipo_visitante\"]} @ {p[0][\"equipo_local\"]}')
-          print('✅ Calendario completo verificado')
+                  print(f'Semana {semana}: {len(p)} partidos — {p[0][\"equipo_visitante\"]} @ {p[0][\"equipo_local\"]}')
+          print('Calendario completo verificado')
           "
 
       # 7. Ejecutar suite de tests con pytest
-      - name: 🧪 Pytest — suite completa
+      - name: Pytest — suite completa
         run: |
           pytest tests/ -v --tb=short \
             --cov=app \
@@ -111,7 +110,7 @@ jobs:
           SECRET_KEY: test-secret-key-ci-github-actions
 
       # 8. Subir reporte de cobertura como artefacto
-      - name: 📊 Subir reporte de cobertura
+      - name: Subir reporte de cobertura
         uses: actions/upload-artifact@v4
         if: always()   # Subir aunque fallen los tests
         with:
@@ -121,57 +120,57 @@ jobs:
 
   # ── JOB 2: Análisis de código (Linting) ──────────────────
   lint:
-    name: 🔎 Code Quality Check
+    name: Code Quality Check
     runs-on: ubuntu-latest
     needs: []   # Corre en paralelo con los tests
 
     steps:
-      - name: 📥 Checkout código
+      - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: 🐍 Configurar Python
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: 📦 Instalar herramientas de linting
+      - name: Instalar herramientas de linting
         run: |
           pip install pyflakes
 
-      - name: 🔍 Verificar sintaxis Python (pyflakes)
+      - name: Verificar sintaxis Python (pyflakes)
         run: |
           # Verificar cada módulo sin errores de sintaxis
           python -m pyflakes app/utils/constants.py   || true
           python -m pyflakes app/utils/validators.py  || true
           python -m pyflakes app/utils/date_utils.py  || true
           python -m pyflakes app/cache/cache_manager.py || true
-          echo "✅ Análisis de código completado"
+          echo "Análisis de código completado"
 
   # ── JOB 3: Verificar seguridad del .env ──────────────────
   security:
-    name: 🔒 Security Check
+    name: Security Check
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Checkout código
+      - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: 🔐 Verificar que no hay credenciales expuestas
+      - name: Verificar que no hay credenciales expuestas
         run: |
           echo "Verificando que no hay API keys hardcodeadas..."
           
           # Buscar patrones peligrosos en el código
           if grep -r "NFL_API_KEY\s*=\s*['\"][a-zA-Z0-9]" app/ --include="*.py"; then
-            echo "❌ ERROR: API key hardcodeada encontrada en el código"
+            echo "ERROR: API key hardcodeada encontrada en el código"
             exit 1
           else
-            echo "✅ No hay API keys hardcodeadas"
+            echo "No hay API keys hardcodeadas"
           fi
           
           # Verificar que .env no está siendo trackeado
           if git ls-files | grep -q "^\.env$"; then
-            echo "❌ ERROR: El archivo .env está siendo trackeado por Git"
+            echo "ERROR: El archivo .env está siendo trackeado por Git"
             exit 1
           else
-            echo "✅ .env no está en el repositorio"
+            echo ".env no está en el repositorio"
           fi

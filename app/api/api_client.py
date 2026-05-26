@@ -1,8 +1,7 @@
 # ============================================================
 # app/api/api_client.py — Cliente HTTP base para APIs deportivas
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 import time

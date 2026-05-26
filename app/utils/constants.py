@@ -1,9 +1,9 @@
 # ============================================================
 # app/utils/constants.py — Constantes globales del sistema
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 # ── TTL de caché por tipo de dato (en segundos) ─────────────
 TTL_LIVE_SCORE = 20  # Marcador en vivo: cambia cada ~20s

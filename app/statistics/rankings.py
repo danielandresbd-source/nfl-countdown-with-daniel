@@ -1,9 +1,9 @@
 # ============================================================
 # app/statistics/rankings.py — Rankings y líderes estadísticos
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from app.database import queries
 from app.cache.cache_manager import cache

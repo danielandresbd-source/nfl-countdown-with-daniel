@@ -1,8 +1,7 @@
 # ============================================================
 # app/cache/cache_manager.py — Caché en memoria con TTL
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 import time

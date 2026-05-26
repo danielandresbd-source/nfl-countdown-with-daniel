@@ -1,9 +1,9 @@
 # ============================================================
 # app/live_games/live_scores.py — Marcadores en tiempo real
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from app.api import api_client
 from app.cache.cache_manager import cache

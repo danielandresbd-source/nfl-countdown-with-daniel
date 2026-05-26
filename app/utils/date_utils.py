@@ -1,9 +1,9 @@
 # ============================================================
 # app/utils/date_utils.py — Manejo de fechas y zonas horarias
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from datetime import datetime, timezone, timedelta
 from typing import Optional

@@ -1,7 +1,7 @@
 # ============================================================
 # app/countdown/season_dates.py — Fechas OFICIALES NFL 2025
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
+# Desarollador: Daniel Andrés Brito Durán
 # Fechas verificadas: Hall of Fame Game 31 Jul 2025,
 #   Regular Season 4 Sep 2025, Playoffs 10 Ene 2026,
 #   Super Bowl LX 8 Feb 2026 (Levi's Stadium, Santa Clara)

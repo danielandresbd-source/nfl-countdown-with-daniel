@@ -1,8 +1,7 @@
 # ============================================================
 # app/database/database_manager.py — Gestión de SQLite
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 import sqlite3

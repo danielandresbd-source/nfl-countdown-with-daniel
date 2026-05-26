@@ -1,9 +1,9 @@
 # ============================================================
 # app/database/queries.py — Consultas SQL parametrizadas
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from app.database import database_manager as db
 

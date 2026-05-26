@@ -1,9 +1,9 @@
 # ============================================================
 # app/calendar/weekly_navigation.py — Navegación semanal NFL
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from datetime import timedelta
 from app.countdown.season_dates import obtener_fechas_temporada_actual

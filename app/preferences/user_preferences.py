@@ -1,9 +1,9 @@
 # ============================================================
 # app/preferences/user_preferences.py — Preferencias de usuario
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from app.database import queries, database_manager as db
 from app.cache.cache_manager import cache

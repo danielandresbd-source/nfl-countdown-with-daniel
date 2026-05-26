@@ -1,7 +1,7 @@
 # NFL Countdown with Daniel — README Técnico
 
 > **Versión:** 1.0.0-alpha  
-> **Estado:** Fase de Análisis y Diseño de Arquitectura  
+> **Estado:** v1.0.0 — Desarrollo completado 
 > **Autor:** Daniel Andrés Brito Durán  
 > **Asignatura:** Software Development Lifecycles  
 > **Institución:** 1º PHE Applied Computing & Artificial Intelligence (Software Engineering)
@@ -100,7 +100,7 @@ La aplicación sigue el patrón **Cliente-Servidor** con separación clara en tr
 | Autenticación OAuth | Google OAuth 2.0 / Apple Sign-In | — | Estándar de la industria para SSO |
 | Control de versiones | Git + GitHub | — | Trazabilidad, colaboración, CI/CD futuro |
 | Entorno de desarrollo | Visual Studio Code | — | Depuración, extensiones Python, terminal integrada |
-| Encriptación | bcrypt (Python) | — | Hashing seguro de contraseñas |
+| Encriptación | Werkzeug pbkdf2:sha256 (Python) | — | Hashing seguro de contraseñas |
 
 ---
 
@@ -552,12 +552,12 @@ python -c "from app.database.database_manager import init_db; init_db()"
 
 ```
 Flask>=3.0.0
-Flask-WTF>=1.2.0
+Werkzeug>=3.0.0
 requests>=2.31.0
-bcrypt>=4.1.0
+black>=26.0.0
 python-dotenv>=1.0.0
 firebase-admin>=6.4.0
-SQLAlchemy>=2.0.0
+flake8>=7.0.0
 pytest>=8.0.0
 ```
 

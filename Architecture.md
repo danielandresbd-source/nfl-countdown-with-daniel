@@ -16,9 +16,9 @@
 │         Flask Templates (Jinja2) / Responsive UI        │
 └──────────────────────┬──────────────────────────────────┘
 │ HTTP/HTTPS
-┌──────────────────────▼──────────────────────────────────┐
-│                  BACKEND (Flask / Python)                │
-│                                                         │
+┌──────────────────────▼─────────────────────────────────┐
+│                  BACKEND (Flask / Python)              │
+│                                                        │
 │  ┌───────────┐ ┌───────────┐ ┌──────────┐ ┌──────────┐ │
 │  │   Auth    │ │ Countdown │ │Calendar  │ │  Stats   │ │
 │  │  Module   │ │  Module   │ │ Module   │ │  Module  │ │
@@ -27,13 +27,13 @@
 │  │Live Games │ │  Notifs   │ │  Prefs   │ │  Cache   │ │
 │  │  Module   │ │  Module   │ │  Module  │ │  Layer   │ │
 │  └───────────┘ └───────────┘ └──────────┘ └──────────┘ │
-│                                                         │
-│              API Client · DB Manager · Utils            │
-└────────────┬─────────────────────┬──────────────────────┘
+│                                                        │
+│              API Client · DB Manager · Utils           │
+└────────────┬─────────────────────┬─────────────────────┘
 │                     │
 ┌────────────▼──────┐   ┌──────────▼──────────────────────┐
-│   SQLite DB       │   │     APIs Deportivas Externas     │
-│  (persistencia)   │   │  NFL Data · SportRadar · ESPN    │
+│   SQLite DB       │   │     APIs Deportivas Externas    │
+│  (persistencia)   │   │  NFL Data · SportRadar · ESPN   │
 └───────────────────┘   └─────────────────────────────────┘
 
 ---

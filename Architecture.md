@@ -8,6 +8,9 @@
 
 ## 1. Visión General
 
+#Se añade el diagrama de flujo utilizado para la realización de la aplicación: 
+![imagen del diagrama de flujo](<Diagrama de flujo AB .drawio.png>)
+
 **NFL Countdown with Daniel** sigue el patrón **Cliente-Servidor** con separación clara en tres capas lógicas: presentación, lógica de negocio y persistencia.
 
 ┌─────────────────────────────────────────────────────────┐

@@ -2,6 +2,7 @@
 # tests/test_notifications.py — Tests de notificaciones
 # ============================================================
 # tests/test_notifications.py
+# tests/test_notifications.py
 import pytest
 from app.notifications.notification_history import (
     guardar_notificacion, obtener_historial, contar_no_leidas

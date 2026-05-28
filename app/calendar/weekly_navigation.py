@@ -1,13 +1,12 @@
 # ============================================================
 # app/calendar/weekly_navigation.py — Navegación semanal NFL
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
-from datetime import datetime, timedelta
-from app.countdown.season_dates import obtener_fechas_temporada_actual
 
+from datetime import timedelta
+from app.countdown.season_dates import obtener_fechas_temporada_actual
 
 # Etiquetas especiales para semanas de postemporada
 ETIQUETAS_SEMANA = {
@@ -43,7 +42,7 @@ def obtener_info_semana(semana: int) -> dict:
 
     # Calcular fecha de inicio de la semana (jueves de cada semana NFL)
     fecha_inicio = inicio_temporada + timedelta(weeks=(semana - 1))
-    fecha_fin    = fecha_inicio + timedelta(days=6)
+    fecha_fin = fecha_inicio + timedelta(days=6)
 
     if semana <= 18:
         etiqueta = f"Semana {semana}"
@@ -51,9 +50,9 @@ def obtener_info_semana(semana: int) -> dict:
         etiqueta = ETIQUETAS_SEMANA.get(semana, f"Semana {semana}")
 
     return {
-        "numero":       semana,
-        "etiqueta":     etiqueta,
+        "numero": semana,
+        "etiqueta": etiqueta,
         "fecha_inicio": fecha_inicio.strftime("%d %b"),
-        "fecha_fin":    fecha_fin.strftime("%d %b %Y"),
-        "es_playoffs":  semana > 18,
+        "fecha_fin": fecha_fin.strftime("%d %b %Y"),
+        "es_playoffs": semana > 18,
     }

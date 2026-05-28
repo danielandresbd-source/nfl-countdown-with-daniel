@@ -2,12 +2,12 @@
 # .github/workflows/pr_check.yml
 # Workflow: Validación de Pull Requests
 # Descripción: Valida que todo PR hacia main tenga:
-#   ✅ Tests pasados
-#   ✅ Mensaje de commit con formato correcto
-#   ✅ Descripción del PR rellenada
+#    Tests pasados
+#    Mensaje de commit con formato correcto
+#    Descripción del PR rellenada
 # ============================================================
 
-name: 🔀 NFL Countdown — PR Validation
+name: NFL Countdown — PR Validation
 
 on:
   pull_request:
@@ -20,11 +20,11 @@ jobs:
 
   # ── Verificar formato del título del PR ──────────────────
   validate-pr-title:
-    name: ✅ Validar título del Pull Request
+    name: Validar título del Pull Request
     runs-on: ubuntu-latest
 
     steps:
-      - name: 🔍 Comprobar formato del título
+      - name: Comprobar formato del título
         run: |
           PR_TITLE="${{ github.event.pull_request.title }}"
           echo "Título del PR: $PR_TITLE"
@@ -32,9 +32,9 @@ jobs:
           # El título debe seguir Conventional Commits:
           # feat:, fix:, docs:, refactor:, test:, chore:
           if echo "$PR_TITLE" | grep -qE "^(feat|fix|docs|refactor|test|chore|style|perf)(\(.+\))?: .+"; then
-            echo "✅ Formato de título correcto: $PR_TITLE"
+            echo "Formato de título correcto: $PR_TITLE"
           else
-            echo "❌ El título del PR no sigue el formato Conventional Commits"
+            echo "El título del PR no sigue el formato Conventional Commits"
             echo ""
             echo "Formato correcto: tipo(scope): descripción"
             echo "Ejemplos:"
@@ -47,7 +47,7 @@ jobs:
 
   # ── Verificar que el PR tiene descripción ────────────────
   validate-pr-description:
-    name: 📝 Validar descripción del PR
+    name: Validar descripción del PR
     runs-on: ubuntu-latest
 
     steps:
@@ -55,32 +55,32 @@ jobs:
         run: |
           PR_BODY="${{ github.event.pull_request.body }}"
           if [ -z "$PR_BODY" ] || [ ${#PR_BODY} -lt 20 ]; then
-            echo "❌ El PR necesita una descripción de al menos 20 caracteres"
+            echo "El PR necesita una descripción de al menos 20 caracteres"
             echo "   Explica qué cambios hiciste y por qué."
             exit 1
           else
-            echo "✅ PR tiene descripción (${#PR_BODY} caracteres)"
+            echo "PR tiene descripción (${#PR_BODY} caracteres)"
           fi
 
   # ── Tests rápidos en el PR ───────────────────────────────
   quick-tests:
-    name: ⚡ Tests rápidos del PR
+    name: Tests rápidos del PR
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📥 Checkout código
+      - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: 🐍 Python 3.12
+      - name: Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
 
-      - name: 📦 Instalar dependencias
+      - name: Instalar dependencias
         run: pip install flask werkzeug requests python-dotenv pytest
 
-      - name: 🧪 Ejecutar tests
+      - name: Ejecutar tests
         run: pytest tests/ -v --tb=short -x  # -x para en el primer fallo
         env:
           FLASK_ENV: testing

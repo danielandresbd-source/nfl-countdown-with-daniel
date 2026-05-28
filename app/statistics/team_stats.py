@@ -1,9 +1,9 @@
 # ============================================================
 # app/statistics/team_stats.py — Estadísticas colectivas de equipo
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 from typing import Optional
 from app.database import database_manager as db
@@ -11,8 +11,7 @@ from app.cache.cache_manager import cache
 from app.utils.constants import TTL_SEASON_STATS
 
 
-def obtener_estadisticas_equipo(id_equipo: int,
-                                  id_partido: Optional[int] = None) -> dict:
+def obtener_estadisticas_equipo(id_equipo: int, id_partido: Optional[int] = None) -> dict:
     """
     Retorna estadísticas de un equipo.
     Sin id_partido, retorna los totales acumulados de temporada.
@@ -32,7 +31,7 @@ def obtener_estadisticas_equipo(id_equipo: int,
     if id_partido:
         fila = db.ejecutar_lectura_uno(
             "SELECT * FROM estadisticas_equipo WHERE id_equipo = ? AND id_partido = ?",
-            (id_equipo, id_partido)
+            (id_equipo, id_partido),
         )
         stats = dict(fila) if fila else {}
     else:
@@ -49,7 +48,7 @@ def obtener_estadisticas_equipo(id_equipo: int,
                FROM estadisticas_equipo
                WHERE id_equipo = ?
                GROUP BY id_equipo""",
-            (id_equipo,)
+            (id_equipo,),
         )
         stats = dict(fila) if fila else {}
 

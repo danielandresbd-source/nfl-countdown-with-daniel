@@ -1,12 +1,12 @@
 # NFL Countdown with Daniel — README Técnico
 
 > **Versión:** 1.0.0-alpha  
-> **Estado:** Fase de Análisis y Diseño de Arquitectura  
-> **Autor:** Daniel Andrés Brito Durán  
+> **Estado:** v1.0.0 — Desarrollo completado de la aplicación 
+> **Desarollador:** Daniel Andrés Brito Durán  
 > **Asignatura:** Software Development Lifecycles  
 > **Institución:** 1º PHE Applied Computing & Artificial Intelligence (Software Engineering)
 
----
+
 
 ## Tabla de Contenidos
 
@@ -26,7 +26,7 @@
 14. [Metodología de Desarrollo](#14-metodología-de-desarrollo)
 15. [Roadmap](#15-roadmap)
 
----
+
 
 ## 1. Descripción del Sistema
 
@@ -34,32 +34,32 @@
 
 ### Funcionalidades principales
 
-| Módulo | Descripción |
-|--------|-------------|
-| Cuenta regresiva | Contador en tiempo real para pretemporada, temporada regular y primer kickoff |
+| Módulo                 | Descripción |
+|------------------------|-------------|
+| Cuenta regresiva       | Contador en tiempo real para pretemporada, temporada regular y primer kickoff |
 | Calendario de partidos | Consulta, filtrado por equipo y navegación semanal |
-| Partidos en vivo | Marcador, eventos y estadísticas actualizadas en tiempo real |
-| Estadísticas | Individuales (jugador) y colectivas (equipo), por partido y por temporada |
-| Notificaciones | Push ante eventos críticos: touchdowns, trades, lesiones, inicio/fin de partido |
-| Preferencias | Equipos y jugadores favoritos, personalización de alertas |
-| Autenticación | Registro, login, OAuth (Google/Apple), recuperación de contraseña |
+| Partidos en vivo       | Marcador, eventos y estadísticas actualizadas en tiempo real |
+| Estadísticas           | Individuales (jugador) y colectivas (equipo), por partido y por temporada |
+| Notificaciones         | Push ante eventos críticos: touchdowns, trades, lesiones, inicio/fin de partido |
+| Preferencias           | Equipos y jugadores favoritos, personalización de alertas |
+| Autenticación          | Registro, login, OAuth (Google/Apple), recuperación de contraseña |
 
----
+
 
 ## 2. Arquitectura del Sistema
 
 La aplicación sigue el patrón **Cliente-Servidor** con separación clara en tres capas lógicas:
 
-```
+
 ┌─────────────────────────────────────────────────────────┐
 │                     CLIENTE (Browser)                   │
 │              HTML5 · CSS3 · JavaScript                  │
 │         Flask Templates (Jinja2) / Responsive UI        │
 └──────────────────────┬──────────────────────────────────┘
                        │ HTTP/HTTPS
-┌──────────────────────▼──────────────────────────────────┐
-│                  BACKEND (Flask / Python)                │
-│                                                         │
+┌──────────────────────▼─────────────────────────────────┐
+│                  BACKEND (Flask / Python)              │
+│                                                        │
 │  ┌───────────┐ ┌───────────┐ ┌──────────┐ ┌──────────┐ │
 │  │   Auth    │ │ Countdown │ │Calendar  │ │  Stats   │ │
 │  │  Module   │ │  Module   │ │ Module   │ │  Module  │ │
@@ -68,15 +68,15 @@ La aplicación sigue el patrón **Cliente-Servidor** con separación clara en tr
 │  │Live Games │ │  Notifs   │ │  Prefs   │ │  Cache   │ │
 │  │  Module   │ │  Module   │ │  Module  │ │  Layer   │ │
 │  └───────────┘ └───────────┘ └──────────┘ └──────────┘ │
-│                                                         │
-│              API Client · DB Manager · Utils            │
-└────────────┬─────────────────────┬──────────────────────┘
+│                                                        │
+│              API Client · DB Manager · Utils           │
+└────────────┬─────────────────────┬─────────────────────┘
              │                     │
 ┌────────────▼──────┐   ┌──────────▼──────────────────────┐
-│   SQLite DB       │   │     APIs Deportivas Externas     │
-│  (persistencia)   │   │  NFL Data · SportRadar · ESPN    │
+│   SQLite DB       │   │     APIs Deportivas Externas    │
+│  (persistencia)   │   │  NFL Data · SportRadar · ESPN   │
 └───────────────────┘   └─────────────────────────────────┘
-```
+
 
 ### Principios de diseño aplicados
 
@@ -85,7 +85,7 @@ La aplicación sigue el patrón **Cliente-Servidor** con separación clara en tr
 - **Single Responsibility Principle (SRP):** cada archivo Python tiene una única responsabilidad.
 - **Caché-First:** el sistema prioriza datos cacheados antes de realizar llamadas a APIs externas.
 
----
+
 
 ## 3. Stack Tecnológico
 
@@ -100,13 +100,13 @@ La aplicación sigue el patrón **Cliente-Servidor** con separación clara en tr
 | Autenticación OAuth | Google OAuth 2.0 / Apple Sign-In | — | Estándar de la industria para SSO |
 | Control de versiones | Git + GitHub | — | Trazabilidad, colaboración, CI/CD futuro |
 | Entorno de desarrollo | Visual Studio Code | — | Depuración, extensiones Python, terminal integrada |
-| Encriptación | bcrypt (Python) | — | Hashing seguro de contraseñas |
+| Encriptación | Werkzeug pbkdf2:sha256 (Python) | — | Hashing seguro de contraseñas |
 
----
+
 
 ## 4. Estructura del Proyecto
 
-```
+
 NFL-Countdown-With-Daniel/
 │
 ├── app/                            # Núcleo de la aplicación
@@ -224,7 +224,7 @@ NFL-Countdown-With-Daniel/
 ├── .gitignore
 ├── README_TECNICO.md
 └── README_USUARIO.md
-```
+
 
 ---
 
@@ -241,7 +241,7 @@ Partido ──────────────── Estadistica_Jugador (1:
 Partido ──────────────── Estadistica_Equipo  (1:N)
 Jugador ──────────────── Estadistica_Jugador (1:N)
 Equipo  ──────────────── Estadistica_Equipo  (1:N)
-```
+
 
 ### Tablas principales
 
@@ -358,13 +358,13 @@ Equipo  ──────────────── Estadistica_Equipo  (1:
 | id_equipo_favorito | INTEGER FK | Equipo favorito |
 | id_jugador_favorito | INTEGER FK | Jugador favorito |
 
----
+
 
 ## 6. Arquitectura Modular
 
 Cada módulo es un componente independiente con responsabilidad única. El diagrama de dependencias entre módulos es el siguiente:
 
-```
+
                     ┌─────────────────┐
                     │   app.py        │  Punto de entrada
                     │  (Flask App)    │
@@ -397,7 +397,7 @@ Módulos cruzados (consumen API + Cache + DB):
   Live Games ──► API / Cache / Notifications
   Notifications ──► API / Cache / DB / User Preferences
   Preferences ──► DB / Auth
-```
+
 
 ---
 
@@ -419,7 +419,7 @@ El sistema implementa una caché en memoria con soporte de TTL (Time To Live) po
 
 ### Flujo de decisión del caché
 
-```
+
 Solicitud de dato
         │
         ▼
@@ -429,9 +429,12 @@ Solicitud de dato
      └─ SÍ ──► ¿TTL vigente?
                     ├─ SÍ ──► Retornar dato cacheado (fast path)
                     └─ NO ──► Invalidar ──► Consultar API ──► Renovar caché
-```
 
----
+
+
+
+
+
 
 ## 8. Integración con APIs Deportivas
 
@@ -522,7 +525,7 @@ class Config:
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/danielbrito/nfl-countdown-with-daniel.git
+git clone https://github.com/danielandresbd-source/NFL-Countdown-With-Daniel.git
 cd nfl-countdown-with-daniel
 
 # 2. Crear entorno virtual
@@ -539,25 +542,25 @@ pip install -r requirements.txt
 
 # 5. Configurar variables de entorno
 cp .env.example .env
-# Editar .env con tus credenciales:
+# Editar .env con las credenciales:
 #   SECRET_KEY=tu_clave_secreta
 #   NFL_API_KEY=tu_api_key
 #   FIREBASE_CONFIG=ruta/a/firebase.json
 
 # 6. Inicializar la base de datos
 python -c "from app.database.database_manager import init_db; init_db()"
-```
+
 
 ### Dependencias principales (`requirements.txt`)
 
 ```
 Flask>=3.0.0
-Flask-WTF>=1.2.0
+Werkzeug>=3.0.0
 requests>=2.31.0
-bcrypt>=4.1.0
+black>=26.0.0
 python-dotenv>=1.0.0
 firebase-admin>=6.4.0
-SQLAlchemy>=2.0.0
+flake8>=7.0.0
 pytest>=8.0.0
 ```
 
@@ -579,7 +582,7 @@ La aplicación estará disponible en: `http://localhost:5000`
 
 ## 12. Testing
 
-El proyecto incluye una suite de pruebas unitarias e integración bajo `tests/`.
+En el proyecto se implementa una carpeta destinada a pruebas unitarias e integración bajo `tests/`.
 
 ```bash
 # Ejecutar todos los tests
@@ -647,12 +650,12 @@ Se aplica **Scrum** con sprints de 2 semanas.
 
 | Versión | Funcionalidad |
 |---------|--------------|
-| v1.1.0 | Widgets en pantalla de inicio (Android/iOS) |
-| v1.2.0 | Integración con ESPN API |
-| v1.3.0 | Estadísticas avanzadas (PFF grades, EPA, DVOA) |
-| v2.0.0 | App nativa React Native / Flutter |
+| v1.1.0  | Widgets en pantalla de inicio (Android/iOS) |
+| v1.2.0  | Integración con ESPN API |
+| v1.3.0  | Estadísticas avanzadas (PFF grades, EPA, DVOA) |
+| v2.0.0  | App nativa React Native / Flutter |
 
 ---
 
-*Documento generado como parte del proyecto académico — Software Development Lifecycles*  
+*Documento generado como parte del proyecto académico - AB FINAL — Software Development Lifecycles*  
 *Daniel Andrés Brito Durán · 1º PHE Applied Computing & AI*

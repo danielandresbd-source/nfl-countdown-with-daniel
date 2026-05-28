@@ -24,7 +24,7 @@ def obtener_calendario_semanal(semana: int, anio: int = 2025) -> list:
     from flask import current_app
 
     semana = max(1, min(int(semana), 22))
-    clave  = f"schedule:{anio}:semana:{semana}"
+    clave = f"schedule:{anio}:semana:{semana}"
 
     dato_cache = cache.get(clave)
     if dato_cache is not None:
@@ -34,8 +34,7 @@ def obtener_calendario_semanal(semana: int, anio: int = 2025) -> list:
     api_key = current_app.config.get("NFL_API_KEY", "")
     if api_key:
         datos_api = api_client.get_data(
-            f"games/{anio}/REG/{semana}/schedule",
-            params={"format": "json"}
+            f"games/{anio}/REG/{semana}/schedule", params={"format": "json"}
         )
         if datos_api.get("games"):
             partidos = _normalizar_desde_api(datos_api["games"])
@@ -60,7 +59,7 @@ def _obtener_datos_locales(semana: int, anio: int) -> list:
 
     for p in NFL_SCHEDULE_2025[semana]:
         fecha_str = p["date"] + "T" + p["time"] + ":00"
-        fecha_dt  = parsear_fecha_iso(fecha_str + "-05:00")  # ET → UTC aprox.
+        fecha_dt = parsear_fecha_iso(fecha_str + "-05:00")  # ET → UTC aprox.
 
         # Determinar estado real basado en fecha actual
         if fecha_dt is None:
@@ -72,25 +71,27 @@ def _obtener_datos_locales(semana: int, anio: int) -> list:
 
         # Construir nombre de estadio legible con nota internacional
         estadio = p.get("stadium", "")
-        es_intl = any(x in estadio for x in ["Brasil","Londres","Múnich","Dublín","Madrid"])
+        es_intl = any(x in estadio for x in ["Brasil", "Londres", "Múnich", "Dublín", "Madrid"])
 
-        resultado.append({
-            "id_partido":         f"2025-{semana}-{p['away'][:3].upper()}-{p['home'][:3].upper()}",
-            "fecha":              fecha_dt,
-            "fecha_str":          p["date"],
-            "hora_et":            p["time"] + " ET",
-            "equipo_local":       p["home"],
-            "alias_local":        _abreviatura(p["home"]),
-            "equipo_visitante":   p["away"],
-            "alias_visitante":    _abreviatura(p["away"]),
-            "marcador_local":     None,
-            "marcador_visitante": None,
-            "estado":             estado,
-            "estadio":            estadio,
-            "tv":                 p.get("tv", ""),
-            "es_internacional":   es_intl,
-            "tipo":               "regular",
-        })
+        resultado.append(
+            {
+                "id_partido": f"2025-{semana}-{p['away'][:3].upper()}-{p['home'][:3].upper()}",
+                "fecha": fecha_dt,
+                "fecha_str": p["date"],
+                "hora_et": p["time"] + " ET",
+                "equipo_local": p["home"],
+                "alias_local": _abreviatura(p["home"]),
+                "equipo_visitante": p["away"],
+                "alias_visitante": _abreviatura(p["away"]),
+                "marcador_local": None,
+                "marcador_visitante": None,
+                "estado": estado,
+                "estadio": estadio,
+                "tv": p.get("tv", ""),
+                "es_internacional": es_intl,
+                "tipo": "regular",
+            }
+        )
 
     return resultado
 
@@ -99,40 +100,64 @@ def _normalizar_desde_api(partidos_api: list) -> list:
     """Normaliza respuesta de SportRadar al formato interno."""
     resultado = []
     for p in partidos_api:
-        resultado.append({
-            "id_partido":         p.get("id", ""),
-            "fecha":              parsear_fecha_iso(p.get("scheduled")),
-            "fecha_str":          p.get("scheduled", "")[:10],
-            "hora_et":            "",
-            "equipo_local":       p.get("home", {}).get("name", "TBD"),
-            "alias_local":        p.get("home", {}).get("alias", ""),
-            "equipo_visitante":   p.get("away", {}).get("name", "TBD"),
-            "alias_visitante":    p.get("away", {}).get("alias", ""),
-            "marcador_local":     p.get("home_points"),
-            "marcador_visitante": p.get("away_points"),
-            "estado":             mapear_estado_partido(p.get("status", "scheduled")),
-            "estadio":            p.get("venue", {}).get("name", ""),
-            "tv":                 "",
-            "es_internacional":   False,
-            "tipo":               "regular",
-        })
+        resultado.append(
+            {
+                "id_partido": p.get("id", ""),
+                "fecha": parsear_fecha_iso(p.get("scheduled")),
+                "fecha_str": p.get("scheduled", "")[:10],
+                "hora_et": "",
+                "equipo_local": p.get("home", {}).get("name", "TBD"),
+                "alias_local": p.get("home", {}).get("alias", ""),
+                "equipo_visitante": p.get("away", {}).get("name", "TBD"),
+                "alias_visitante": p.get("away", {}).get("alias", ""),
+                "marcador_local": p.get("home_points"),
+                "marcador_visitante": p.get("away_points"),
+                "estado": mapear_estado_partido(p.get("status", "scheduled")),
+                "estadio": p.get("venue", {}).get("name", ""),
+                "tv": "",
+                "es_internacional": False,
+                "tipo": "regular",
+            }
+        )
     return resultado
 
 
 # Mapa de abreviaturas NFL
 _ABREVIATURAS = {
-    "Arizona Cardinals":"ARI","Atlanta Falcons":"ATL","Baltimore Ravens":"BAL",
-    "Buffalo Bills":"BUF","Carolina Panthers":"CAR","Chicago Bears":"CHI",
-    "Cincinnati Bengals":"CIN","Cleveland Browns":"CLE","Dallas Cowboys":"DAL",
-    "Denver Broncos":"DEN","Detroit Lions":"DET","Green Bay Packers":"GB",
-    "Houston Texans":"HOU","Indianapolis Colts":"IND","Jacksonville Jaguars":"JAX",
-    "Kansas City Chiefs":"KC","Las Vegas Raiders":"LV","Los Angeles Chargers":"LAC",
-    "Los Angeles Rams":"LAR","Miami Dolphins":"MIA","Minnesota Vikings":"MIN",
-    "New England Patriots":"NE","New Orleans Saints":"NO","New York Giants":"NYG",
-    "New York Jets":"NYJ","Philadelphia Eagles":"PHI","Pittsburgh Steelers":"PIT",
-    "San Francisco 49ers":"SF","Seattle Seahawks":"SEA","Tampa Bay Buccaneers":"TB",
-    "Tennessee Titans":"TEN","Washington Commanders":"WSH",
+    "Arizona Cardinals": "ARI",
+    "Atlanta Falcons": "ATL",
+    "Baltimore Ravens": "BAL",
+    "Buffalo Bills": "BUF",
+    "Carolina Panthers": "CAR",
+    "Chicago Bears": "CHI",
+    "Cincinnati Bengals": "CIN",
+    "Cleveland Browns": "CLE",
+    "Dallas Cowboys": "DAL",
+    "Denver Broncos": "DEN",
+    "Detroit Lions": "DET",
+    "Green Bay Packers": "GB",
+    "Houston Texans": "HOU",
+    "Indianapolis Colts": "IND",
+    "Jacksonville Jaguars": "JAX",
+    "Kansas City Chiefs": "KC",
+    "Las Vegas Raiders": "LV",
+    "Los Angeles Chargers": "LAC",
+    "Los Angeles Rams": "LAR",
+    "Miami Dolphins": "MIA",
+    "Minnesota Vikings": "MIN",
+    "New England Patriots": "NE",
+    "New Orleans Saints": "NO",
+    "New York Giants": "NYG",
+    "New York Jets": "NYJ",
+    "Philadelphia Eagles": "PHI",
+    "Pittsburgh Steelers": "PIT",
+    "San Francisco 49ers": "SF",
+    "Seattle Seahawks": "SEA",
+    "Tampa Bay Buccaneers": "TB",
+    "Tennessee Titans": "TEN",
+    "Washington Commanders": "WSH",
 }
+
 
 def _abreviatura(nombre: str) -> str:
     return _ABREVIATURAS.get(nombre, nombre[:3].upper())

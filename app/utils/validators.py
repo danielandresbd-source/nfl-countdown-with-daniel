@@ -1,9 +1,9 @@
 # ============================================================
 # app/utils/validators.py — Validación de entradas del usuario
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
+
 
 import re
 import html

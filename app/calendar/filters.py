@@ -1,8 +1,7 @@
 # ============================================================
 # app/calendar/filters.py — Filtros para el calendario de partidos
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 from typing import Optional
@@ -21,7 +20,8 @@ def filtrar_por_equipo(partidos: list, nombre_equipo: str) -> list:
     """
     nombre_lower = nombre_equipo.lower()
     return [
-        p for p in partidos
+        p
+        for p in partidos
         if nombre_lower in p["equipo_local"].lower()
         or nombre_lower in p["equipo_visitante"].lower()
         or nombre_lower in p.get("alias_local", "").lower()
@@ -39,8 +39,9 @@ def filtrar_por_estado(partidos: list, estado: str) -> list:
     return [p for p in partidos if p.get("estado") == estado]
 
 
-def filtrar_por_conferencia(partidos: list, conferencia: str,
-                             equipos_conferencia: Optional[list] = None) -> list:
+def filtrar_por_conferencia(
+    partidos: list, conferencia: str, equipos_conferencia: Optional[list] = None
+) -> list:
     """
     Filtra partidos donde al menos un equipo pertenezca a la conferencia dada.
 
@@ -52,7 +53,7 @@ def filtrar_por_conferencia(partidos: list, conferencia: str,
     if equipos_conferencia is None:
         return partidos
     return [
-        p for p in partidos
-        if p["equipo_local"] in equipos_conferencia
-        or p["equipo_visitante"] in equipos_conferencia
+        p
+        for p in partidos
+        if p["equipo_local"] in equipos_conferencia or p["equipo_visitante"] in equipos_conferencia
     ]

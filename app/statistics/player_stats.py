@@ -1,19 +1,18 @@
 # ============================================================
 # app/statistics/player_stats.py — Estadísticas individuales
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
+
 from typing import Optional
-from app.api import api_client
+
 from app.cache.cache_manager import cache
 from app.database import queries
 from app.utils.constants import TTL_SEASON_STATS, TTL_GAME_STATS
 
 
-def obtener_estadisticas_jugador(id_jugador: int,
-                                  id_partido: Optional[int] = None) -> dict:
+def obtener_estadisticas_jugador(id_jugador: int, id_partido: Optional[int] = None) -> dict:
     """
     Retorna estadísticas de un jugador.
     Si se indica id_partido, devuelve solo las de ese partido.
@@ -28,10 +27,10 @@ def obtener_estadisticas_jugador(id_jugador: int,
     """
     if id_partido is not None:
         clave = f"player_stats:{id_jugador}:partido:{id_partido}"
-        ttl   = TTL_GAME_STATS
+        ttl = TTL_GAME_STATS
     else:
         clave = f"player_stats:{id_jugador}:temporada"
-        ttl   = TTL_SEASON_STATS
+        ttl = TTL_SEASON_STATS
 
     # Intentar caché
     datos_cache = cache.get(clave)
@@ -47,8 +46,7 @@ def obtener_estadisticas_jugador(id_jugador: int,
     return {}
 
 
-def guardar_estadisticas_jugador(id_jugador: int, id_partido: int,
-                                   datos: dict) -> None:
+def guardar_estadisticas_jugador(id_jugador: int, id_partido: int, datos: dict) -> None:
     """
     Persiste o actualiza las estadísticas de un jugador en un partido.
 
@@ -62,7 +60,7 @@ def guardar_estadisticas_jugador(id_jugador: int, id_partido: int,
     # Verificar si ya existe el registro
     existente = db.ejecutar_lectura_uno(
         "SELECT id_estadistica FROM estadisticas_jugador WHERE id_jugador = ? AND id_partido = ?",
-        (id_jugador, id_partido)
+        (id_jugador, id_partido),
     )
 
     if existente:
@@ -85,8 +83,9 @@ def guardar_estadisticas_jugador(id_jugador: int, id_partido: int,
                 datos.get("recepciones", 0),
                 datos.get("field_goals_anotados", 0),
                 datos.get("field_goals_fallados", 0),
-                id_jugador, id_partido
-            )
+                id_jugador,
+                id_partido,
+            ),
         )
     else:
         db.ejecutar_consulta(
@@ -97,7 +96,8 @@ def guardar_estadisticas_jugador(id_jugador: int, id_partido: int,
                   field_goals_anotados, field_goals_fallados)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
-                id_jugador, id_partido,
+                id_jugador,
+                id_partido,
                 datos.get("yardas_pase", 0),
                 datos.get("yardas_terrestre", 0),
                 datos.get("yardas_recepcion", 0),
@@ -109,7 +109,7 @@ def guardar_estadisticas_jugador(id_jugador: int, id_partido: int,
                 datos.get("recepciones", 0),
                 datos.get("field_goals_anotados", 0),
                 datos.get("field_goals_fallados", 0),
-            )
+            ),
         )
 
     # Invalidar caché del jugador

@@ -1,8 +1,7 @@
 # ============================================================
 # app/cache/cache_manager.py — Caché en memoria con TTL
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
 import time
@@ -68,7 +67,7 @@ class CacheManager:
         """
         with self._lock:
             self._almacen[clave] = {
-                "dato":      dato,
+                "dato": dato,
                 "expira_en": time.time() + ttl,
             }
 
@@ -120,10 +119,7 @@ class CacheManager:
         """
         ahora = time.time()
         with self._lock:
-            claves_expiradas = [
-                k for k, v in self._almacen.items()
-                if v["expira_en"] < ahora
-            ]
+            claves_expiradas = [k for k, v in self._almacen.items() if v["expira_en"] < ahora]
             for k in claves_expiradas:
                 del self._almacen[k]
             return len(claves_expiradas)
@@ -137,12 +133,12 @@ class CacheManager:
         """Retorna estadísticas básicas del caché (para depuración)."""
         ahora = time.time()
         with self._lock:
-            total     = len(self._almacen)
-            vigentes  = sum(1 for v in self._almacen.values() if v["expira_en"] > ahora)
+            total = len(self._almacen)
+            vigentes = sum(1 for v in self._almacen.values() if v["expira_en"] > ahora)
             expiradas = total - vigentes
             return {
-                "total":     total,
-                "vigentes":  vigentes,
+                "total": total,
+                "vigentes": vigentes,
                 "expiradas": expiradas,
             }
 

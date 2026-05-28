@@ -1,15 +1,20 @@
 # ============================================================
 # app/notifications/notification_manager.py — Orquestador
 # NFL Countdown with Daniel
-# Autor: Daniel Andrés Brito Durán
-# Asignatura: Software Development Lifecycles
+# Desarollador: Daniel Andrés Brito Durán
 # ============================================================
 
+
 from app.database import database_manager as db
-from app.database import queries
+
 from app.utils.constants import (
-    NOTIF_TOUCHDOWN, NOTIF_INTERCEPTION, NOTIF_FUMBLE_TD,
-    NOTIF_FIELD_GOAL, NOTIF_LESION, NOTIF_INICIO, NOTIF_FIN
+    NOTIF_TOUCHDOWN,
+    NOTIF_INTERCEPTION,
+    NOTIF_FUMBLE_TD,
+    NOTIF_FIELD_GOAL,
+    NOTIF_LESION,
+    NOTIF_INICIO,
+    NOTIF_FIN,
 )
 from app.utils.helpers import logger_notif
 
@@ -31,6 +36,7 @@ def notificar_evento_critico(id_partido: str, evento: dict) -> None:
     """
     # Obtener equipos del partido desde la caché de live scores
     from app.live_games.live_scores import obtener_marcadores_en_vivo
+
     partidos = obtener_marcadores_en_vivo()
     partido_info = next((p for p in partidos if p["id_partido"] == id_partido), None)
 
@@ -39,20 +45,19 @@ def notificar_evento_critico(id_partido: str, evento: dict) -> None:
 
     # Buscar IDs de equipos involucrados en la DB
     equipo_local_row = db.ejecutar_lectura_uno(
-        "SELECT id_equipo FROM equipos WHERE nombre LIKE ?",
-        (f"%{partido_info['equipo_local']}%",)
+        "SELECT id_equipo FROM equipos WHERE nombre LIKE ?", (f"%{partido_info['equipo_local']}%",)
     )
     equipo_visitante_row = db.ejecutar_lectura_uno(
         "SELECT id_equipo FROM equipos WHERE nombre LIKE ?",
-        (f"%{partido_info['equipo_visitante']}%",)
+        (f"%{partido_info['equipo_visitante']}%",),
     )
 
-    id_local     = equipo_local_row["id_equipo"]     if equipo_local_row     else None
+    id_local = equipo_local_row["id_equipo"] if equipo_local_row else None
     id_visitante = equipo_visitante_row["id_equipo"] if equipo_visitante_row else None
 
     # Buscar usuarios suscritos a estos equipos con notificaciones activas
     condiciones = []
-    params      = []
+    params = []
     if id_local:
         condiciones.append("p.id_equipo_favorito = ?")
         params.append(id_local)
@@ -69,7 +74,7 @@ def notificar_evento_critico(id_partido: str, evento: dict) -> None:
             FROM preferencias p
             JOIN usuarios u ON p.id_usuario = u.id_usuario
             WHERE p.notificaciones_activas = 1 AND ({where})""",
-        tuple(params)
+        tuple(params),
     )
 
     # Construir y enviar notificación
@@ -84,18 +89,26 @@ def notificar_evento_critico(id_partido: str, evento: dict) -> None:
 
 def _construir_mensaje(evento: dict, partido_info: dict) -> str:
     """Genera el texto de la notificación según el tipo de evento."""
-    tipo  = evento.get("tipo", "")
+    tipo = evento.get("tipo", "")
     equipo = evento.get("equipo", "")
-    desc   = evento.get("descripcion", "")
+    desc = evento.get("descripcion", "")
 
     mensajes = {
-        NOTIF_TOUCHDOWN:   f"🏈 ¡TOUCHDOWN! {equipo} — {desc}",
+        NOTIF_TOUCHDOWN: f"🏈 ¡TOUCHDOWN! {equipo} — {desc}",
         NOTIF_INTERCEPTION: f"🚨 ¡INTERCEPCIÓN! {equipo} — {desc}",
-        NOTIF_FUMBLE_TD:   f"💥 ¡FUMBLE RETURN TD! {equipo}",
-        NOTIF_FIELD_GOAL:  f"🎯 Field Goal: {equipo} suma 3 puntos",
-        NOTIF_LESION:      f"🏥 Reporte de lesión: {desc}",
-        NOTIF_INICIO:      f"🏟 KICKOFF: {partido_info.get('equipo_local')} vs {partido_info.get('equipo_visitante')}",
-        NOTIF_FIN:         f"🏁 Final: {partido_info.get('equipo_local')} {partido_info.get('marcador_local')} - {partido_info.get('marcador_visitante')} {partido_info.get('equipo_visitante')}",
+        NOTIF_FUMBLE_TD: f"💥 ¡FUMBLE RETURN TD! {equipo}",
+        NOTIF_FIELD_GOAL: f"🎯 Field Goal: {equipo} suma 3 puntos",
+        NOTIF_LESION: f"🏥 Reporte de lesión: {desc}",
+        NOTIF_INICIO: (
+            f"🏟 KICKOFF: {partido_info.get('equipo_local')}"
+            f" vs {partido_info.get('equipo_visitante')}"
+        ),
+        NOTIF_FIN: (
+            f"🏁 Final: {partido_info.get('equipo_local')}"
+            f" {partido_info.get('marcador_local')}"
+            f" - {partido_info.get('marcador_visitante')}"
+            f" {partido_info.get('equipo_visitante')}"
+        ),
     }
     return mensajes.get(tipo, desc)
 
